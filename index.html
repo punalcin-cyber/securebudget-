@@ -212,7 +212,7 @@ function recognizeGray(g0,w,h){const D=Core.deskew(g0,w,h),g=D.g;const b=Core.bi
     gl.forEach((c,k)=>{if(k&&gl[k].x0-gl[k-1].x1-1>thr)s+=' ';s+=classify(Core.features(c,ln,S.L,w))});
     const txt=s.split(' ').map(fixToken).join(' ').trim();if(txt.length)lines.push(txt)}
   return lines}
-async function recognizeFile(file){const bmp=await createImageBitmap(file);const M=2000,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+async function recognizeFile(file){const bmp=await(typeof loadBitmap==='function'?loadBitmap(file,1800):createImageBitmap(file));const M=2000,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
   const w=Math.round(bmp.width*k),h=Math.round(bmp.height*k),c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});
   x.fillStyle='#fff';x.fillRect(0,0,w,h);x.drawImage(bmp,0,0,w,h);bmp.close?.();const d=x.getImageData(0,0,w,h).data;return recognizeGray(Core.toGray(d,w,h),w,h)}
 /* ---- receipt parser (Turkish + English) ---- */
@@ -310,7 +310,7 @@ const TRD={
 'Date':'Tarih','Category':'Kategori','Note':'Not','Optional':'İsteğe bağlı','Receipt photo (stored encrypted)':'Fiş fotoğrafı (şifreli saklanır)','📷 Camera':'📷 Kamera','🖼️ Gallery':'🖼️ Galeri',
 '🔍 Read receipt':'🔍 Fişi oku','Remove photo':'Fotoğrafı kaldır','Recognized text':'Okunan metin','⚠️ Total not found — please type it.':'⚠️ Toplam bulunamadı — lütfen yazın.',
 '🔍 Reading receipt on this device…':'🔍 Fiş bu cihazda okunuyor…','Found total {0} — please check':'Toplam {0} bulundu — lütfen kontrol edin','Could not find the total — please type it':'Toplam bulunamadı — lütfen yazın',
-'Could not read this photo':'Bu fotoğraf okunamadı','Could not read this image':'Bu görsel okunamadı','Could not store the photo (storage full?).':'Fotoğraf kaydedilemedi (depolama dolu olabilir).',
+'Could not read this photo':'Bu fotoğraf okunamadı','Could not read this image — try choosing it from the Gallery':'Bu görsel okunamadı — Galeri’den seçmeyi deneyin','Could not read this image':'Bu görsel okunamadı','Could not store the photo (storage full?).':'Fotoğraf kaydedilemedi (depolama dolu olabilir).',
 'Enter a valid amount.':'Geçerli bir tutar girin.','Pick a date.':'Bir tarih seçin.','Saved':'Kaydedildi','Deleted':'Silindi','Delete this transaction?':'Bu işlem silinsin mi?',
 '📲 Add to home screen':'📲 Ana ekrana ekle','In Chrome tap the':'Chrome’da','⋮ menu':'⋮ menüsüne','(top-right) →':'(sağ üst) dokunun →','Add to Home screen':'Ana ekrana ekle','Install app':'Uygulamayı yükle','Install':'Yükle',
 'Samsung Internet: ☰ menu → Add page to → Home screen.':'Samsung Internet: ☰ menü → Sayfayı ekle → Ana ekran.','OK':'Tamam',
@@ -515,8 +515,7 @@ function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ym
       $('#pOcr').onclick=async()=>{const r=await runOcr(photoFile||dataUrlToBlob(photo));if(!r)return;
         if(r.amount)$('#tA').value=r.amount;if(r.date)$('#tD').value=r.date;if(r.merchant&&!$('#tN').value)$('#tN').value=r.merchant;
         const gc=guessCategory(r.merchant+' '+r.text);if(gc&&gc.type===type)$('#tC').value=gc.category;$('#oBox').innerHTML=ocrBox(r.text,r.amount)}}};
-  const pickImg=cam=>{const i=document.createElement('input');i.type='file';i.accept='image/*';if(cam)i.setAttribute('capture','environment');
-    i.onchange=async()=>{if(!i.files[0])return;try{photoFile=i.files[0];photo=await compressImage(photoFile);photoChanged=true;showP();if(!$('#tA').value)$('#pOcr').click()}catch{toast('Could not read this image')}};i.click()};
+  const pickImg=cam=>pickFile('image/*',cam,async f=>{try{photoFile=f;photo=await compressImage(f);photoChanged=true;showP();if(!$('#tA').value)$('#pOcr').click()}catch{toast('Could not read this image — try choosing it from the Gallery')}});
   $('#pCam').onclick=()=>pickImg(true);$('#pGal').onclick=()=>pickImg(false);
   if(photo)showP();
   if(!isNew&&t.photo)loadPhoto(t.id).then(p=>{photo=p;showP()}).catch(()=>{});
@@ -532,12 +531,18 @@ function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ym
     Object.assign(S.data.txs.find(x=>x.id===t.id),{deleted:true,photo:false,updatedAt:Date.now()});await save();closeModal();render();toast('Deleted')}}
 function ocrBox(text,amount){return`<details class="ocr"><summary>${amount===null?'⚠️ Total not found — please type it. ':''}Recognized text</summary><pre>${esc(text||'—')}</pre></details>`}
 function dataUrlToBlob(u){const[h,b]=u.split(',');const bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:h.slice(5).split(';')[0]})}
-function pickFile(accept,camera,fn){const i=document.createElement('input');i.type='file';i.accept=accept;if(camera)i.setAttribute('capture','environment');i.onchange=()=>i.files[0]&&fn(i.files[0]);i.click()}
+/* The picker stays attached to the page: on Android a detached input can be discarded while the camera app is open, losing the photo. */
+let _picker=null;
+function pickFile(accept,camera,fn){if(_picker)_picker.remove();const i=document.createElement('input');i.type='file';i.accept=accept;if(camera)i.setAttribute('capture','environment');
+  i.setAttribute('aria-hidden','true');i.tabIndex=-1;i.style.cssText='position:fixed;left:-9999px;top:0;width:1px;height:1px;opacity:0';document.body.appendChild(i);_picker=i;
+  i.addEventListener('change',()=>{const f=i.files&&i.files[0];if(f)fn(f)});i.click()}
+/* Decode big phone photos (50–108 MP) already downscaled, so low-memory phones don't run out of memory. */
+async function loadBitmap(file,max){if(file.size>1.5e6){try{return await createImageBitmap(file,{resizeWidth:max,resizeQuality:'high'})}catch{}}return createImageBitmap(file)}
 async function runOcr(file){const tt=document.createElement('div');tt.className='toast';tt.textContent='🔍 Reading receipt on this device…';document.body.appendChild(tt);
   try{await new Promise(r=>setTimeout(r,60));const lines=await OCREngine.recognizeFile(file);const r=OCREngine.parseReceipt(lines);
     toast(r.amount?`Found total ${money(r.amount)} — please check`:'Could not find the total — please type it');return r}
   catch(e){toast('Could not read this photo');return null}finally{tt.remove()}}
-async function scanReceipt(file){let photo;try{photo=await compressImage(file)}catch{return toast('Could not read this image')}
+async function scanReceipt(file){let photo;try{photo=await compressImage(file)}catch{return toast('Could not read this image — try choosing it from the Gallery')}
   const r=await runOcr(file)||{amount:null,date:null,merchant:'',text:''};const gc=guessCategory((r.merchant||'')+' '+(r.text||''));
   txForm(null,{type:'expense',amount:r.amount||'',date:r.date||ymd(new Date()),category:gc&&gc.type==='expense'?gc.category:'',note:(r.merchant||'').slice(0,80),_photo:photo,_file:file,_ocr:r.text||'',_amt:r.amount})}
 function guessCategory(text){const n=norm(text);for(const ty of['expense','income'])for(const c of S.data.categories[ty])if(c.length>2&&n.includes(norm(c)))return{type:ty,category:c};
@@ -552,7 +557,7 @@ const pPut=(id,v)=>idbOp('readwrite',st=>st.put(v,id)), pGet=id=>idbOp('readonly
       pDel=id=>idbOp('readwrite',st=>st.delete(id)), pKeys=()=>idbOp('readonly',st=>st.getAllKeys());
 async function savePhoto(id,dataUrl){await pPut(id,await seal(S.key,S.salt,S.iter,dataUrl))}
 async function loadPhoto(id){const env=await pGet(id);return env?unseal(S.key,env):null}
-async function compressImage(file){const bmp=await createImageBitmap(file);const M=1400,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
+async function compressImage(file){const bmp=await loadBitmap(file,1400);const M=1400,k=Math.min(1,M/Math.max(bmp.width,bmp.height));
   const c=document.createElement('canvas');c.width=Math.round(bmp.width*k);c.height=Math.round(bmp.height*k);
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);bmp.close?.();return c.toDataURL('image/jpeg',0.72)}
 
@@ -808,7 +813,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
   <div class="panel set"><h3>🛡️ Security</h3>
    <p class="hint">AES-256-GCM encryption · PBKDF2-SHA256 key (${S.iter.toLocaleString(LOC())} iterations) · receipt photos encrypted the same way · no network access (blocked by Content-Security-Policy) · brute-force delay on wrong passwords. ${live().length} transactions stored.</p>
    <button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
-  const pick=(accept,fn)=>{const i=document.createElement('input');i.type='file';i.accept=accept;i.onchange=()=>i.files[0]&&fn(i.files[0]);i.click()};
+  const pick=(accept,fn)=>pickFile(accept,false,fn);
   bindLang($('#content'));$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>pick('.sbk,.json,application/octet-stream,application/json,*/*',importBackup);
   $('#cImp').onclick=()=>pick('.xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,*/*',async f=>{try{const r=await importFile(f);render();toast(`Imported ${r.added} rows from ${r.sheets} sheet(s) (${r.skipped} skipped)`)}catch(e){toast(e.message)}});
   $('#cExp').onclick=()=>exportCSV(live().sort((a,b)=>a.date.localeCompare(b.date)),'all');
