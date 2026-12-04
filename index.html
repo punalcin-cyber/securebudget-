@@ -54,7 +54,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 .modal{background:var(--card);width:100%;max-width:480px;border-radius:18px 18px 0 0;padding:20px;max-height:92vh;overflow:auto}@media(min-width:600px){.modal{border-radius:18px}}
 .modal h3{margin:0 0 14px}.modal label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
 .row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
-.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.seg button{flex:1;border-radius:0;background:transparent;color:var(--mut)}
+.seg{display:flex;border:2px solid var(--line);border-radius:12px;overflow:hidden}.seg button{flex:1;border-radius:0;background:transparent;color:var(--mut);min-height:52px;font-size:17px}
+.qbtns{display:flex;gap:8px;margin-bottom:6px}.qbtns button{flex:1;min-height:50px;font-size:15px}.qexp{background:var(--exp)}.qinc{background:var(--inc)}
 .seg button.on.inc{background:var(--inc);color:#fff}.seg button.on.exp{background:var(--exp);color:#fff}
 .set{display:flex;flex-direction:column;gap:8px}.hint{color:var(--mut);font-size:13px;margin:4px 0 8px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.chip{background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:4px 6px 4px 12px;font-size:13px;display:flex;align-items:center;gap:4px}
@@ -293,7 +294,7 @@ const TRD={
 '✅ Affordable — your average monthly surplus is {0}':'✅ Karşılanabilir — ortalama aylık fazlanız {0}','⚠️ Short by {0}month.':'⚠️ Aylık eksik: {0}ay.',
 'The suggested cuts above ({0}month) help but are not enough — consider a later date.':'Yukarıdaki önerilen kesintiler ({0}ay) yardımcı olur ama yetmez — daha ileri bir tarih düşünün.',
 'The suggested cuts above ({0}month) would cover it.':'Yukarıdaki önerilen kesintiler ({0}ay) bunu karşılar.','Consider a later date or a smaller target.':'Daha ileri bir tarih veya daha küçük bir hedef düşünün.',
-'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
+'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','− Add as expense':'− Gider olarak ekle','+ Add as income':'+ Gelir olarak ekle','Type or say what you spent or earned first':'Önce harcamayı veya geliri yazın ya da söyleyin','🎤 Tap the microphone on your keyboard and say it, then press':'🎤 Klavyedeki mikrofona dokunup söyleyin, sonra','Add as expense':'Gider olarak ekle','or':'veya','Add as income':'Gelir olarak ekle','. Enter = detect automatically.':' düğmesine basın. Enter = otomatik algıla.','market {0} · maaş {1} · dün benzin {2}':'market {0} · maaş {1} · dün benzin {2}','− EXPENSE':'− GİDER','+ INCOME':'+ GELİR','App version {0}':'Uygulama sürümü {0}','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
 '🌐 Language / Dil':'🌐 Dil / Language','🔄 Sync between phone & tablet':'🔄 Telefon ve tablet eşitleme',
 'No internet is used. Export an encrypted sync file, send it to the other device (USB cable, Bluetooth, Quick Share or SD card), then import it there. Records are merged — nothing is duplicated, the newest edit wins, deletions carry over. Do it in both directions to keep both devices identical.':'İnternet kullanılmaz. Şifreli bir eşitleme dosyası oluşturun, diğer cihaza gönderin (USB kablo, Bluetooth, Quick Share, AirDrop veya SD kart) ve orada içe aktarın. Kayıtlar birleştirilir — hiçbir şey çiftlenmez, en yeni değişiklik geçerli olur, silinenler de aktarılır. İki cihazın aynı kalması için her iki yönde de yapın.',
 'Export encrypted sync file (.sbk)':'Şifreli eşitleme dosyası oluştur (.sbk)','Import & merge sync file':'Eşitleme dosyasını içe aktar ve birleştir',
@@ -497,7 +498,7 @@ function closeModal(){$('#ov')?.remove()}
 function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ymd(new Date()),amount:'',category:'',note:''},pre||{});
   let type=t.type,photo=pre?._photo||null,photoChanged=!!photo,photoFile=pre?._file||null;
   const o=modal(`<h3>${isNew?(pre?'Check & save':'Add transaction'):'Edit transaction'}</h3>
-   <div class="seg"><button data-t="expense" class="exp">Expense</button><button data-t="income" class="inc">Income</button></div>
+   <div class="seg"><button data-t="expense" class="exp" type="button">− EXPENSE</button><button data-t="income" class="inc" type="button">+ INCOME</button></div>
    <label>Amount</label><input id="tA" inputmode="decimal" placeholder="0.00" value="${esc(t.amount)}">
    <label>Date</label><input id="tD" type="date" value="${esc(t.date)}">
    <label>Category</label><select id="tC"></select>
@@ -589,10 +590,12 @@ async function compressImage(file){const bmp=await loadBitmap(file,1400);const M
   const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(bmp,0,0,c.width,c.height);bmp.close?.();return c.toDataURL('image/jpeg',0.72)}
 
 /* ---------- quick entry (type or speak with the keyboard 🎤) ---------- */
-function quickBar(){return`<div class="quick"><input id="qe" enterkeyhint="done" autocomplete="off" placeholder="Quick add: market 250 · maaş 45000 · dün benzin 1500"><button id="qeB">Add</button><button class="ghost" id="qeS" title="Scan receipt">📷</button></div>
-  <div class="rangelbl" style="margin-top:0">🎤 Tip: tap the microphone on your keyboard and say it — e.g. “market 250 lira”.</div>`}
-function bindQuick(){const i=$('#qe');if(!i)return;const go=()=>{const v=i.value.trim();if(!v)return;const ps=parseQuickAll(v);if(!ps.length)return toast('No amount found — try e.g. “market 250”');i.value='';ps.length>1?multiForm(ps):txForm(null,ps[0])};
-  $('#qeB').onclick=go;$('#qeS').onclick=()=>pickFile('image/*',true,scanReceipt);i.onkeydown=e=>{if(e.key==='Enter')go()}}
+function quickBar(){return`<div class="quick"><input id="qe" enterkeyhint="done" autocomplete="off" placeholder="market 250 · maaş 45000 · dün benzin 1500"><button class="ghost" id="qeS" title="Scan receipt">📷</button></div>
+  <div class="qbtns"><button class="qexp" id="qeE">− Add as expense</button><button class="qinc" id="qeI">+ Add as income</button></div>
+  <div class="rangelbl" style="margin-top:0">🎤 Tap the microphone on your keyboard and say it, then press <b>Add as expense</b> or <b>Add as income</b>. Enter = detect automatically.</div>`}
+function bindQuick(){const i=$('#qe');if(!i)return;const go=force=>{const v=i.value.trim();if(!v){i.focus();return toast('Type or say what you spent or earned first')}
+    const ps=parseQuickAll(v,force);if(!ps.length)return toast('No amount found — try e.g. “market 250”');i.value='';ps.length>1?multiForm(ps):txForm(null,ps[0])};
+  $('#qeE').onclick=()=>go('expense');$('#qeI').onclick=()=>go('income');$('#qeS').onclick=()=>pickFile('image/*',true,scanReceipt);i.onkeydown=e=>{if(e.key==='Enter')go(null)}}
 /* Quick / voice entry parser — Turkish + English. Handles number words ("iki yüz elli", "45 bin"),
    several items in one sentence ("market 250 benzin 500"), and income/expense wording. */
 const NUMW={sifir:0,bir:1,iki:2,uc:3,dort:4,bes:5,alti:6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,kirk:40,elli:50,altmis:60,yetmis:70,seksen:80,doksan:90,
@@ -615,7 +618,7 @@ const QKW=[[/kira gelir|kiradan|kira (aldim|geldi|yatti)|kiraci|rent income/,'in
 const MONEY_IN=/\b(para|maas\w*|ucret\w*|odeme\w*|harclik\w*|kira\w*|borc\w*|prim\w*|ikramiye\w*|emekli\w*|alacag\w*|alacak\w*|faiz\w*|iade\w*|hediye)\s+(aldim|aldik|geldi|yatti|yatirildi|gonderildi|tahsil ettim)\b|\b(kazandim|kazandik|sattim|sattik|tahsil ettim|tahsilat|gelen|received|earned|got paid|refund)\b/;
 const INC_W=/\b(gelir\w*|income|maas\w*|salary|ucret\w*|kazanc\w*|prim\w*|ikramiye\w*|bonus|emekli\w*|temettu\w*|satis\w*|alacak\w*)\b/;
 const EXP_W=/\b(gider\w*|expense|harca\w*|odedim|odedik|odeme yaptim|odendi|verdim|verdik|satin|aldim|aldik|spent|paid|bought|fatura\w*|masraf\w*)\b/;
-function qTok(text){return String(text).replace(/(\d)(\p{L})/gu,'$1 $2').replace(/₺(\d)/g,'₺ $1').split(/\s+/).filter(Boolean).map(o=>{
+function qTok(text){return String(text).replace(/(\d)\s(?=\d{3}(?!\d))/g,'$1').replace(/(\d)(\p{L}|₺)/gu,'$1 $2').replace(/₺(\d)/g,'₺ $1').split(/\s+/).filter(Boolean).map(o=>{
   const p=/[,;]$/.test(o);const n=norm(o).replace(/^[^\p{L}\d₺]+|[^\p{L}\d₺]+$/gu,'');return{o,n,p}})}
 function qRuns(T){const runs=[];let i=0;
   while(i<T.length){const w=T[i].n;const isD=/^\d[\d.,]*$/.test(w);if(!isD&&!(w in NUMW)&&!(w in MULW)){i++;continue}
@@ -650,7 +653,7 @@ function qCat(n,type){const C=S.data.categories;
   return null}
 function qType(n){if(/\b(gelir|income)\b/.test(n)||MONEY_IN.test(n))return'income';
   if(/\b(gider|expense|odedim|odedik|harcadim|harcadik|verdim|verdik|satin aldim|spent|paid|bought)\b/.test(n))return'expense';return null}
-function parseQuickAll(text){const T=qTok(text);if(!T.length)return[];const runs=qRuns(T);if(!runs.length)return[];
+function parseQuickAll(text,force){const T=qTok(text);if(!T.length)return[];const runs=qRuns(T);if(!runs.length)return[];
   const date=qDate(T),all=T.map(t=>t.n).join(' '),gType=qType(all),items=[];let from=0;
   runs.forEach((r,idx)=>{let end=r.e;while(end<T.length&&CURW.test(T[end].n))end++;
     const nextStart=idx+1<runs.length?runs[idx+1].s:T.length;
@@ -660,13 +663,13 @@ function parseQuickAll(text){const T=qTok(text);if(!T.length)return[];const runs
     if(!before.length&&idx<runs.length-1){let k=end;while(k<nextStart&&!CONW.test(T[k].n)&&!T[k-1]?.p)k++;to=k}
     items.push({from,s:r.s,e:r.e,end,to,v:r.v});from=to});
   return items.map(it=>{const seg=T.slice(it.from,it.to);const n=seg.map(t=>t.n).join(' ');
-    let type=qType(n);const cat=qCat(n,type);if(!type)type=cat?.type||(INC_W.test(n)?'income':EXP_W.test(n)?'expense':gType||'expense');
+    let type=force||qType(n);const cat=qCat(n,type);if(!type)type=cat?.type||(INC_W.test(n)?'income':EXP_W.test(n)?'expense':gType||'expense');
     let category=cat&&cat.type===type?cat.category:null;if(!category){const c2=qCat(n,type);category=c2?.category||null}
     const C=S.data.categories[type];category=category||(type==='income'?(C.includes('Other Income')?'Other Income':C[0]):(C.includes('Other')?'Other':C[0]));
     const note=seg.filter((t,i)=>{const gi=it.from+i;return!(gi>=it.s&&gi<it.end)&&!CURW.test(t.n)&&!CONW.test(t.n)&&!FILLW.test(t.n)&&!/^kurus/.test(t.n)&&!/^\d{1,2}[./]\d{1,2}([./]\d{2,4})?$/.test(t.n)})
       .map(t=>t.o.replace(/[,;.]+$/,'')).join(' ').trim();
     return{type,amount:it.v,date,category,note}})}
-function parseQuick(text){return parseQuickAll(text)[0]||null}
+function parseQuick(text,force){return parseQuickAll(text,force)[0]||null}
 
 function askPassword(title,msg){return new Promise(res=>{const o=modal(`<h3>${esc(title)}</h3><p class="hint">${esc(msg)}</p><input type="password" id="aP" autocomplete="off"><div class="row" style="margin-top:12px"><button class="ghost" id="aX">Cancel</button><button id="aO">OK</button></div>`);
   $('#aP').focus();$('#aX').onclick=()=>{closeModal();res(null)};$('#aO').onclick=()=>{const v=$('#aP').value;closeModal();res(v)}})}
@@ -890,7 +893,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
    <b class="inc" style="display:block;margin-top:12px">Income</b><div class="chips">${chips('income')}</div><div class="row"><input id="nI" placeholder="New income category"><button id="aI" style="flex:0">Add</button></div></div>
   <div class="panel set"><h3>🛡️ Security</h3>
    <p class="hint">AES-256-GCM encryption · PBKDF2-SHA256 key (${S.iter.toLocaleString(LOC())} iterations) · receipt photos encrypted the same way · no network access (blocked by Content-Security-Policy) · brute-force delay on wrong passwords. ${live().length} transactions stored.</p>
-   <button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
+   <p class="hint">App version 7</p><button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
   const pick=(accept,fn)=>pickFile(accept,false,fn);
   bindLang($('#content'));$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>pick('.sbk,.json,application/octet-stream,application/json,*/*',importBackup);
   $('#cImp').onclick=()=>pick('.xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,*/*',async f=>{try{const r=await importFile(f);render();toast(`Imported ${r.added} rows from ${r.sheets} sheet(s) (${r.skipped} skipped)`)}catch(e){toast(e.message)}});
