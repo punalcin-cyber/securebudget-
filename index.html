@@ -68,6 +68,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 .bud input{min-height:36px;padding:6px 8px;text-align:right}.bud .track{grid-column:1/-1}.bud small{grid-column:1/-1;color:var(--mut)}
 .goal{padding:10px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal .row button{min-height:36px;padding:6px 10px;font-size:14px}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
+.mrow{border-bottom:1px solid var(--line);padding:8px 0}.mrow .row{margin:4px 0}.mrow .mD{flex:0 0 auto}.mrow .mA{max-width:140px}
 .ocr summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}.ocr pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;max-height:200px;overflow:auto}
 .langsw{display:flex;justify-content:center;gap:6px;margin-top:14px}.langsw button{min-height:34px;padding:4px 12px;font-size:13px}
 @media(min-width:900px){nav{top:0;bottom:0;right:auto;width:100px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:70px 0 0}
@@ -292,7 +293,7 @@ const TRD={
 '✅ Affordable — your average monthly surplus is {0}':'✅ Karşılanabilir — ortalama aylık fazlanız {0}','⚠️ Short by {0}month.':'⚠️ Aylık eksik: {0}ay.',
 'The suggested cuts above ({0}month) help but are not enough — consider a later date.':'Yukarıdaki önerilen kesintiler ({0}ay) yardımcı olur ama yetmez — daha ileri bir tarih düşünün.',
 'The suggested cuts above ({0}month) would cover it.':'Yukarıdaki önerilen kesintiler ({0}ay) bunu karşılar.','Consider a later date or a smaller target.':'Daha ileri bir tarih veya daha küçük bir hedef düşünün.',
-'Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
+'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
 '🌐 Language / Dil':'🌐 Dil / Language','🔄 Sync between phone & tablet':'🔄 Telefon ve tablet eşitleme',
 'No internet is used. Export an encrypted sync file, send it to the other device (USB cable, Bluetooth, Quick Share or SD card), then import it there. Records are merged — nothing is duplicated, the newest edit wins, deletions carry over. Do it in both directions to keep both devices identical.':'İnternet kullanılmaz. Şifreli bir eşitleme dosyası oluşturun, diğer cihaza gönderin (USB kablo, Bluetooth, Quick Share, AirDrop veya SD kart) ve orada içe aktarın. Kayıtlar birleştirilir — hiçbir şey çiftlenmez, en yeni değişiklik geçerli olur, silinenler de aktarılır. İki cihazın aynı kalması için her iki yönde de yapın.',
 'Export encrypted sync file (.sbk)':'Şifreli eşitleme dosyası oluştur (.sbk)','Import & merge sync file':'Eşitleme dosyasını içe aktar ve birleştir',
@@ -514,7 +515,7 @@ function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ym
     if(photo){$('#pImg').onclick=()=>viewImg(photo);$('#pRm').onclick=()=>{photo=null;photoFile=null;photoChanged=true;showP()};
       $('#pOcr').onclick=async()=>{const r=await runOcr(photoFile||dataUrlToBlob(photo));if(!r)return;
         if(r.amount)$('#tA').value=r.amount;if(r.date)$('#tD').value=r.date;if(r.merchant&&!$('#tN').value)$('#tN').value=r.merchant;
-        const gc=guessCategory(r.merchant+' '+r.text);if(gc&&gc.type===type)$('#tC').value=gc.category;$('#oBox').innerHTML=ocrBox(r.text,r.amount)}}};
+        const gc=guessCategory(r.merchant||'')||guessCategory(r.text||'');if(gc&&gc.type===type)$('#tC').value=gc.category;$('#oBox').innerHTML=ocrBox(r.text,r.amount)}}};
   const pickImg=cam=>pickFile('image/*',cam,async f=>{try{photoFile=f;photo=await compressImage(f);photoChanged=true;showP();if(!$('#tA').value)$('#pOcr').click()}catch{toast('Could not read this image — try choosing it from the Gallery')}});
   $('#pCam').onclick=()=>pickImg(true);$('#pGal').onclick=()=>pickImg(false);
   if(photo)showP();
@@ -543,10 +544,36 @@ async function runOcr(file){const tt=document.createElement('div');tt.className=
     toast(r.amount?`Found total ${money(r.amount)} — please check`:'Could not find the total — please type it');return r}
   catch(e){toast('Could not read this photo');return null}finally{tt.remove()}}
 async function scanReceipt(file){let photo;try{photo=await compressImage(file)}catch{return toast('Could not read this image — try choosing it from the Gallery')}
-  const r=await runOcr(file)||{amount:null,date:null,merchant:'',text:''};const gc=guessCategory((r.merchant||'')+' '+(r.text||''));
+  const r=await runOcr(file)||{amount:null,date:null,merchant:'',text:''};const gc=guessCategory(r.merchant||'')||guessCategory(r.text||'');
   txForm(null,{type:'expense',amount:r.amount||'',date:r.date||ymd(new Date()),category:gc&&gc.type==='expense'?gc.category:'',note:(r.merchant||'').slice(0,80),_photo:photo,_file:file,_ocr:r.text||'',_amt:r.amount})}
-function guessCategory(text){const n=norm(text);for(const ty of['expense','income'])for(const c of S.data.categories[ty])if(c.length>2&&n.includes(norm(c)))return{type:ty,category:c};
-  for(const[re,ty,c]of QKW)if(re.test(n)&&S.data.categories[ty].includes(c))return{type:ty,category:c};return null}
+const BRANDS={'Food & Groceries':['migros','carrefoursa','carrefour','hakmar','macrocenter','onur market','file market','tarim kredi','bizim toptan','metro grossmarket','kipa','happy center','starbucks','mcdonalds','burger king','simit sarayi','kahve dunyasi','dominos','yemeksepeti','getir','market','gida','firin','restoran','lokanta','kasap','manav'],
+  'Transport':['shell','opet','petrol ofisi','aytemiz','lukoil','akaryakit','istanbulkart','otopark'],'Health':['eczane','eczanesi','hastane','hastanesi','poliklinik','tip merkezi'],
+  'Shopping':['lc waikiki','defacto','koton','boyner','mediamarkt','teknosa','vatan','ikea','koctas','english home','watsons','gratis','rossmann','flo','mavi'],
+  'Bills & Subscriptions':['turkcell','vodafone','turk telekom','superonline','netflix','spotify'],'Utilities':['enerjisa','igdas','iski','aski','baskentgaz','elektrik','dogalgaz']};
+function lev1(a,b){if(Math.abs(a.length-b.length)>1)return 9;let i=0;while(i<a.length&&a[i]===b[i])i++;if(i===a.length&&i===b.length)return 0;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)?1:9}
+function guessCategory(text){const n=norm(text).replace(/[^a-z0-9 ]+/g,' ').replace(/\s+/g,' ');
+  for(const ty of['expense','income'])for(const c of S.data.categories[ty]){const k=norm(c);if(k.length>=4&&new RegExp('(^|\\s)'+reEsc(k)).test(n))return{type:ty,category:c}}
+  const words=n.split(' ');
+  for(const[cat,list]of Object.entries(BRANDS))for(const b of list){const bw=b.split(' ');
+    for(let i=0;i+bw.length<=words.length;i++)if(bw.every((x,j)=>words[i+j]===x||(x.length>=5&&lev1(words[i+j],x)<=1)))
+      return{type:'expense',category:S.data.categories.expense.includes(cat)?cat:(S.data.categories.expense.includes('Other')?'Other':S.data.categories.expense[0])}}
+  for(const[re,ty,c]of QKW)if(ty==='expense'&&re.test(n)&&S.data.categories[ty].includes(c))return{type:ty,category:c};return null}
+function multiForm(items){const o=modal(`<h3>${items.length} transactions found</h3><p class="hint">Check each line, then save all.</p>
+  <label>Date</label><input type="date" id="mDt" value="${esc(items[0].date)}"><div id="mList"></div><div class="err" id="mE"></div>
+  <div class="row" style="margin-top:12px"><button class="ghost" id="mX">Cancel</button><button id="mS">Save all</button></div>`);
+  const L=$('#mList');
+  L.innerHTML=items.map((it,i)=>`<div class="mrow"><div class="row"><select class="mT"><option value="expense"${it.type==='expense'?' selected':''}>Expense</option><option value="income"${it.type==='income'?' selected':''}>Income</option></select>
+    <input class="mA" inputmode="decimal" value="${it.amount}" aria-label="Amount"><button class="ghost mD" type="button" aria-label="Remove">✕</button></div>
+    <div class="row"><select class="mC"></select><input class="mN" maxlength="200" value="${esc(it.note)}" placeholder="Note"></div></div>`).join('');
+  const fillC=(r,cat)=>{const ty=r.querySelector('.mT').value,cs=[...S.data.categories[ty]];if(cat&&!cs.includes(cat))cs.push(cat);
+    r.querySelector('.mC').innerHTML=cs.map(c=>`<option value="${esc(c)}"${c===cat?' selected':''}>${esc(c)}</option>`).join('')};
+  L.querySelectorAll('.mrow').forEach((r,i)=>{fillC(r,items[i].category);r.querySelector('.mT').onchange=()=>fillC(r,null);r.querySelector('.mD').onclick=()=>r.remove()});
+  $('#mX').onclick=closeModal;
+  $('#mS').onclick=async()=>{const rows=[...L.querySelectorAll('.mrow')],date=$('#mDt').value;if(!date)return $('#mE').textContent='Pick a date.';
+    const recs=[];for(const r of rows){const a=parseAmount(r.querySelector('.mA').value);if(!(a>0))return $('#mE').textContent='Enter a valid amount.';
+      recs.push({id:uid(),type:r.querySelector('.mT').value,amount:Math.abs(a),date,category:r.querySelector('.mC').value,note:r.querySelector('.mN').value.trim(),photo:false,updatedAt:Date.now()})}
+    if(!recs.length)return closeModal();S.data.txs.push(...recs);await save();closeModal();render();toast(`Saved ${recs.length} transactions`)}}
 function viewImg(src){const d=document.createElement('div');d.className='imgv';d.innerHTML=`<img src="${src}" alt="Receipt">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 
 /* ---------- encrypted photo store (IndexedDB) ---------- */
@@ -564,32 +591,83 @@ async function compressImage(file){const bmp=await loadBitmap(file,1400);const M
 /* ---------- quick entry (type or speak with the keyboard 🎤) ---------- */
 function quickBar(){return`<div class="quick"><input id="qe" enterkeyhint="done" autocomplete="off" placeholder="Quick add: market 250 · maaş 45000 · dün benzin 1500"><button id="qeB">Add</button><button class="ghost" id="qeS" title="Scan receipt">📷</button></div>
   <div class="rangelbl" style="margin-top:0">🎤 Tip: tap the microphone on your keyboard and say it — e.g. “market 250 lira”.</div>`}
-function bindQuick(){const i=$('#qe');if(!i)return;const go=()=>{const v=i.value.trim();if(!v)return;const p=parseQuick(v);if(!p)return toast('No amount found — try e.g. “market 250”');i.value='';txForm(null,p)};
+function bindQuick(){const i=$('#qe');if(!i)return;const go=()=>{const v=i.value.trim();if(!v)return;const ps=parseQuickAll(v);if(!ps.length)return toast('No amount found — try e.g. “market 250”');i.value='';ps.length>1?multiForm(ps):txForm(null,ps[0])};
   $('#qeB').onclick=go;$('#qeS').onclick=()=>pickFile('image/*',true,scanReceipt);i.onkeydown=e=>{if(e.key==='Enter')go()}}
-const QKW=[[/kira gelir|rent income|kiradan/,'income','Rental Income'],[/maas|salary|ucret|prim|bonus|ikramiye|emekli/,'income','Salary'],
- [/faiz|temettu|yatirim|interest|dividend/,'income','Investment'],[/hediye|gift/,'income','Gift'],
- [/market|migros|bim\b|a101|\bsok\b|carrefour|gida|yemek|restoran|lokanta|ekmek|manav|kasap|food|grocer|restaurant/,'expense','Food & Groceries'],
- [/kira|aidat|\brent\b/,'expense','Housing & Rent'],[/elektrik|dogalgaz|dogal gaz|\bsu\b|water|electric/,'expense','Utilities'],
- [/fatura|internet|telefon|abonelik|netflix|spotify|youtube|\bbill|subscription/,'expense','Bills & Subscriptions'],
- [/benzin|akaryakit|mazot|motorin|otobus|metro|taksi|ulasim|otopark|kopru|fuel|petrol|taxi|\bbus\b|parking/,'expense','Transport'],
- [/eczane|ilac|doktor|hastane|saglik|pharmacy|doctor|hospital|medicine/,'expense','Health'],
+/* Quick / voice entry parser — Turkish + English. Handles number words ("iki yüz elli", "45 bin"),
+   several items in one sentence ("market 250 benzin 500"), and income/expense wording. */
+const NUMW={sifir:0,bir:1,iki:2,uc:3,dort:4,bes:5,alti:6,yedi:7,sekiz:8,dokuz:9,on:10,yirmi:20,otuz:30,kirk:40,elli:50,altmis:60,yetmis:70,seksen:80,doksan:90,
+  zero:0,one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,thirteen:13,fourteen:14,fifteen:15,sixteen:16,seventeen:17,eighteen:18,nineteen:19,
+  twenty:20,thirty:30,forty:40,fifty:50,sixty:60,seventy:70,eighty:80,ninety:90};
+const MULW={yuz:100,hundred:100,bin:1000,thousand:1000,milyon:1e6,million:1e6};
+const CURW=/^(tl|tlik|lira|liralik|lirasi|try|₺|turk|dolar|euro|avro)$/;
+const CONW=/^(ve|ayrica|sonra|arti|and|plus|also|ile)$/;
+const FILLW=/^(da|de|bugun|today|dun|yesterday|evvelsi|onceki|gun)$/;
+const QKW=[[/kira gelir|kiradan|kira (aldim|geldi|yatti)|kiraci|rent income/,'income','Rental Income'],[/maas|salary|ucret|prim|bonus|ikramiye|emekli/,'income','Salary'],
+ [/temettu|yatirim|kar payi|dividend|faiz (geldi|aldim|geliri)/,'income','Investment'],[/hediye (para|aldim|geldi)|gift received/,'income','Gift'],
+ [/market|migros|\bbim\b|a101|\bsok\b|carrefour|hakmar|macrocenter|file market|gida|yemek|restoran|lokanta|ekmek|manav|kasap|firin|simit|kahve|cay|sut|food|grocer|restaurant|coffee/,'expense','Food & Groceries'],
+ [/kira|aidat|\brent\b/,'expense','Housing & Rent'],[/elektrik|dogalgaz|dogal gaz|\bsu\b|\bsu faturasi|water|electric|\bgas\b/,'expense','Utilities'],
+ [/fatura|internet|telefon|abonelik|netflix|spotify|youtube|turkcell|vodafone|turk telekom|\bbill|subscription/,'expense','Bills & Subscriptions'],
+ [/benzin|akaryakit|mazot|motorin|otobus|metro|taksi|ulasim|otopark|kopru|otoyol|hgs|ogs|shell|opet|petrol|\bbp\b|aytemiz|fuel|taxi|\bbus\b|parking/,'expense','Transport'],
+ [/eczane|ilac|doktor|hastane|saglik|muayene|pharmacy|doctor|hospital|medicine/,'expense','Health'],
  [/okul|kurs|kitap|egitim|dershane|school|course|book|tuition/,'expense','Education'],
- [/giyim|kiyafet|ayakkabi|alisveris|clothes|shoes|shopping/,'expense','Shopping'],
- [/sinema|konser|eglence|tatil|oyun|cinema|movie|concert|holiday/,'expense','Entertainment']];
-function parseQuick(text){let t=' '+text+' ';const n=norm(text);let date=ymd(new Date());
-  let m=t.match(/\s(\d{1,2})[./](\d{1,2})[./](\d{2,4})\s/)||t.match(/\s(\d{1,2})\/(\d{1,2})\s/);
-  if(m&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):new Date().getFullYear();date=`${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`;t=t.replace(m[0],' ')}
-  else if(/\b(dun|yesterday)\b/.test(n)){const d=new Date();d.setDate(d.getDate()-1);date=ymd(d)}
-  const am=t.match(/\s₺?(\d[\d.,]*)(?=[\s₺]|tl|lira|try)/i);if(!am)return null;const amount=Math.abs(parseAmount(am[1].replace(/[.,]$/,'')));if(!(amount>0))return null;
-  let type=null,category=null;
-  for(const ty of['income','expense'])for(const c of S.data.categories[ty])if(!category&&n.includes(norm(c))){type=ty;category=c}
-  if(!category)for(const[re,ty,c]of QKW)if(re.test(n)){type=ty;category=S.data.categories[ty].includes(c)?c:null;break}
-  if(/\b(gelir|income|aldim|kazandim|tahsilat|received|earned)\b/.test(n))type='income';
-  else if(/\b(gider|expense|odedim|harcadim|harcama|paid|spent)\b/.test(n))type=type==='income'&&category?type:'expense';
-  type=type||'expense';if(category&&!S.data.categories[type].includes(category))category=null;
-  category=category||(type==='income'?(S.data.categories.income.includes('Other Income')?'Other Income':S.data.categories.income[0]):(S.data.categories.expense.includes('Other')?'Other':S.data.categories.expense[0]));
-  const note=t.replace(am[0],' ').replace(/\b(tl|lira|try|₺)\b/gi,' ').replace(/\s+/g,' ').trim();
-  return{type,amount,date,category,note}}
+ [/giyim|kiyafet|ayakkabi|alisveris|lc waikiki|defacto|koton|mavi|boyner|clothes|shoes|shopping/,'expense','Shopping'],
+ [/sinema|konser|eglence|tatil|oyun|cinema|movie|concert|holiday/,'expense','Entertainment'],[/hediye|gift/,'expense','Other']];
+const MONEY_IN=/\b(para|maas\w*|ucret\w*|odeme\w*|harclik\w*|kira\w*|borc\w*|prim\w*|ikramiye\w*|emekli\w*|alacag\w*|alacak\w*|faiz\w*|iade\w*|hediye)\s+(aldim|aldik|geldi|yatti|yatirildi|gonderildi|tahsil ettim)\b|\b(kazandim|kazandik|sattim|sattik|tahsil ettim|tahsilat|gelen|received|earned|got paid|refund)\b/;
+const INC_W=/\b(gelir\w*|income|maas\w*|salary|ucret\w*|kazanc\w*|prim\w*|ikramiye\w*|bonus|emekli\w*|temettu\w*|satis\w*|alacak\w*)\b/;
+const EXP_W=/\b(gider\w*|expense|harca\w*|odedim|odedik|odeme yaptim|odendi|verdim|verdik|satin|aldim|aldik|spent|paid|bought|fatura\w*|masraf\w*)\b/;
+function qTok(text){return String(text).replace(/(\d)(\p{L})/gu,'$1 $2').replace(/₺(\d)/g,'₺ $1').split(/\s+/).filter(Boolean).map(o=>{
+  const p=/[,;]$/.test(o);const n=norm(o).replace(/^[^\p{L}\d₺]+|[^\p{L}\d₺]+$/gu,'');return{o,n,p}})}
+function qRuns(T){const runs=[];let i=0;
+  while(i<T.length){const w=T[i].n;const isD=/^\d[\d.,]*$/.test(w);if(!isD&&!(w in NUMW)&&!(w in MULW)){i++;continue}
+    if(isD&&/^\d{1,2}[./]\d{1,2}[./]\d{2,4}$/.test(w)){i++;continue}
+    let total=0,cur=0,addLim=Infinity,mulLim=Infinity,lastMul=0,j=i,used=[];
+    for(;j<T.length;j++){const x=T[j].n;let ok=true;
+      if(/^\d[\d.,]*$/.test(x)){const v=/^\d{1,2}[./]\d{1,2}[./]\d{2,4}$/.test(x)?NaN:parseAmount(x);if(isNaN(v)||cur!==0||!(v<addLim))break;cur=v;addLim=0}
+      else if(x in NUMW){const v=NUMW[x];if(!(v<addLim))break;cur+=v;addLim=v>=10&&v<100?10:0}
+      else if(x in MULW){const m=MULW[x];
+        if(m===100){if(cur>=100)break;cur=(cur||1)*100;addLim=100}
+        else{if(!(m<mulLim))break;total+=(cur||1)*m;cur=0;mulLim=m;addLim=m;lastMul=m}}
+      else if(x==='bucuk'||x==='half'){if(cur)cur+=0.5;else if(lastMul)total+=lastMul/2;else break}
+      else break;
+      used.push(x);if(T[j].p){j++;break}}
+    let val=total+cur;
+    // "250 lira 50 kuruş"
+    let k=j;if(k<T.length&&CURW.test(T[k].n))k++;
+    if(k+1<T.length&&/^\d{1,2}$/.test(T[k].n)&&/^kurus/.test(T[k+1].n)){val+=+T[k].n/100;j=k+2}
+    const solo=used.length===1&&used[0]==='bir'&&!(j<T.length&&CURW.test(T[j].n));
+    if(val>0&&!solo)runs.push({s:i,e:j,v:Math.round(val*100)/100});i=Math.max(j,i+1)}
+  return runs}
+function qDate(T){let date=ymd(new Date());const n=T.map(t=>t.n).join(' ');
+  for(const t of T){const m=t.n.match(/^(\d{1,2})[./](\d{1,2})[./](\d{2,4})$/)||t.o.match(/^(\d{1,2})\/(\d{1,2})$/);
+    if(m&&+m[2]>=1&&+m[2]<=12&&+m[1]>=1&&+m[1]<=31){const y=m[3]?(m[3].length===2?'20'+m[3]:m[3]):new Date().getFullYear();return`${y}-${m[2].padStart(2,'0')}-${m[1].padStart(2,'0')}`}}
+  const d=new Date();if(/\b(evvelsi gun|onceki gun|dunden onceki)\b/.test(n)){d.setDate(d.getDate()-2);return ymd(d)}
+  if(/\b(dun|yesterday)\b/.test(n)){d.setDate(d.getDate()-1);return ymd(d)}return date}
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function qCat(n,type){const C=S.data.categories;
+  for(const ty of type?[type]:['expense','income'])for(const c of C[ty]){const k=norm(c);if(k.length<3)continue;
+    if(new RegExp('(^|\\s)'+reEsc(k)+(k.length>=4?'':'(\\s|$)')).test(n))return{type:ty,category:c}}
+  for(const[re,ty,c]of QKW)if((!type||ty===type)&&re.test(n))return{type:ty,category:C[ty].includes(c)?c:null};
+  return null}
+function qType(n){if(/\b(gelir|income)\b/.test(n)||MONEY_IN.test(n))return'income';
+  if(/\b(gider|expense|odedim|odedik|harcadim|harcadik|verdim|verdik|satin aldim|spent|paid|bought)\b/.test(n))return'expense';return null}
+function parseQuickAll(text){const T=qTok(text);if(!T.length)return[];const runs=qRuns(T);if(!runs.length)return[];
+  const date=qDate(T),all=T.map(t=>t.n).join(' '),gType=qType(all),items=[];let from=0;
+  runs.forEach((r,idx)=>{let end=r.e;while(end<T.length&&CURW.test(T[end].n))end++;
+    const nextStart=idx+1<runs.length?runs[idx+1].s:T.length;
+    // words after the amount (until the next item's words) belong to this item when the item has no words before its amount
+    const before=T.slice(from,r.s).filter(t=>!CONW.test(t.n)&&!FILLW.test(t.n));
+    let to=idx===runs.length-1?T.length:end;
+    if(!before.length&&idx<runs.length-1){let k=end;while(k<nextStart&&!CONW.test(T[k].n)&&!T[k-1]?.p)k++;to=k}
+    items.push({from,s:r.s,e:r.e,end,to,v:r.v});from=to});
+  return items.map(it=>{const seg=T.slice(it.from,it.to);const n=seg.map(t=>t.n).join(' ');
+    let type=qType(n);const cat=qCat(n,type);if(!type)type=cat?.type||(INC_W.test(n)?'income':EXP_W.test(n)?'expense':gType||'expense');
+    let category=cat&&cat.type===type?cat.category:null;if(!category){const c2=qCat(n,type);category=c2?.category||null}
+    const C=S.data.categories[type];category=category||(type==='income'?(C.includes('Other Income')?'Other Income':C[0]):(C.includes('Other')?'Other':C[0]));
+    const note=seg.filter((t,i)=>{const gi=it.from+i;return!(gi>=it.s&&gi<it.end)&&!CURW.test(t.n)&&!CONW.test(t.n)&&!FILLW.test(t.n)&&!/^kurus/.test(t.n)&&!/^\d{1,2}[./]\d{1,2}([./]\d{2,4})?$/.test(t.n)})
+      .map(t=>t.o.replace(/[,;.]+$/,'')).join(' ').trim();
+    return{type,amount:it.v,date,category,note}})}
+function parseQuick(text){return parseQuickAll(text)[0]||null}
+
 function askPassword(title,msg){return new Promise(res=>{const o=modal(`<h3>${esc(title)}</h3><p class="hint">${esc(msg)}</p><input type="password" id="aP" autocomplete="off"><div class="row" style="margin-top:12px"><button class="ghost" id="aX">Cancel</button><button id="aO">OK</button></div>`);
   $('#aP').focus();$('#aX').onclick=()=>{closeModal();res(null)};$('#aO').onclick=()=>{const v=$('#aP').value;closeModal();res(v)}})}
 
