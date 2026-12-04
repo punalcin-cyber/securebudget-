@@ -294,7 +294,7 @@ const TRD={
 '✅ Affordable — your average monthly surplus is {0}':'✅ Karşılanabilir — ortalama aylık fazlanız {0}','⚠️ Short by {0}month.':'⚠️ Aylık eksik: {0}ay.',
 'The suggested cuts above ({0}month) help but are not enough — consider a later date.':'Yukarıdaki önerilen kesintiler ({0}ay) yardımcı olur ama yetmez — daha ileri bir tarih düşünün.',
 'The suggested cuts above ({0}month) would cover it.':'Yukarıdaki önerilen kesintiler ({0}ay) bunu karşılar.','Consider a later date or a smaller target.':'Daha ileri bir tarih veya daha küçük bir hedef düşünün.',
-'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','− Add as expense':'− Gider olarak ekle','+ Add as income':'+ Gelir olarak ekle','Type or say what you spent or earned first':'Önce harcamayı veya geliri yazın ya da söyleyin','🎤 Tap the microphone on your keyboard and say it, then press':'🎤 Klavyedeki mikrofona dokunup söyleyin, sonra','Add as expense':'Gider olarak ekle','or':'veya','Add as income':'Gelir olarak ekle','. Enter = detect automatically.':' düğmesine basın. Enter = otomatik algıla.','market {0} · maaş {1} · dün benzin {2}':'market {0} · maaş {1} · dün benzin {2}','− EXPENSE':'− GİDER','+ INCOME':'+ GELİR','Version {0}':'Sürüm {0}','🔄 Check for updates':'🔄 Güncellemeleri kontrol et','Updates are checked automatically when the app opens':'Güncellemeler uygulama açılınca kendiliğinden kontrol edilir','Checking for updates…':'Güncellemeler kontrol ediliyor…','You have the latest version ({0})':'En son sürümü kullanıyorsunuz ({0})','Installing the new version — the app will reopen, then enter your password':'Yeni sürüm yükleniyor — uygulama yeniden açılacak, sonra şifrenizi girin','Could not check — are you online?':'Kontrol edilemedi — internete bağlı mısınız?','A new version is ready — Settings → Check for updates to load it':'Yeni sürüm hazır — yüklemek için Ayarlar → Güncellemeleri kontrol et','App version {0}':'Uygulama sürümü {0}','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
+'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','− Add as expense':'− Gider olarak ekle','+ Add as income':'+ Gelir olarak ekle','Type or say what you spent or earned first':'Önce harcamayı veya geliri yazın ya da söyleyin','🎤 Tap the microphone on your keyboard and say it, then press':'🎤 Klavyedeki mikrofona dokunup söyleyin, sonra','Add as expense':'Gider olarak ekle','or':'veya','Add as income':'Gelir olarak ekle','. Enter = detect automatically.':' düğmesine basın. Enter = otomatik algıla.','market {0} · maaş {1} · dün benzin {2}':'market {0} · maaş {1} · dün benzin {2}','− EXPENSE':'− GİDER','+ INCOME':'+ GELİR','App version {0}':'Uygulama sürümü {0}','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
 '🌐 Language / Dil':'🌐 Dil / Language','🔄 Sync between phone & tablet':'🔄 Telefon ve tablet eşitleme',
 'No internet is used. Export an encrypted sync file, send it to the other device (USB cable, Bluetooth, Quick Share or SD card), then import it there. Records are merged — nothing is duplicated, the newest edit wins, deletions carry over. Do it in both directions to keep both devices identical.':'İnternet kullanılmaz. Şifreli bir eşitleme dosyası oluşturun, diğer cihaza gönderin (USB kablo, Bluetooth, Quick Share, AirDrop veya SD kart) ve orada içe aktarın. Kayıtlar birleştirilir — hiçbir şey çiftlenmez, en yeni değişiklik geçerli olur, silinenler de aktarılır. İki cihazın aynı kalması için her iki yönde de yapın.',
 'Export encrypted sync file (.sbk)':'Şifreli eşitleme dosyası oluştur (.sbk)','Import & merge sync file':'Eşitleme dosyasını içe aktar ve birleştir',
@@ -342,7 +342,6 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const r2=n=>Math.round(n*100)/100;
-const APP_VERSION=8;
 
 /* ---------- language (English / Türkçe) ---------- */
 const LK='securebudget.lang';
@@ -894,7 +893,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
    <b class="inc" style="display:block;margin-top:12px">Income</b><div class="chips">${chips('income')}</div><div class="row"><input id="nI" placeholder="New income category"><button id="aI" style="flex:0">Add</button></div></div>
   <div class="panel set"><h3>🛡️ Security</h3>
    <p class="hint">AES-256-GCM encryption · PBKDF2-SHA256 key (${S.iter.toLocaleString(LOC())} iterations) · receipt photos encrypted the same way · no network access (blocked by Content-Security-Policy) · brute-force delay on wrong passwords. ${live().length} transactions stored.</p>
-   <p class="hint">App version ${APP_VERSION}</p><button class="ghost" id="xUpd">🔄 Check for updates</button><button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
+   <p class="hint">App version 7</p><button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
   const pick=(accept,fn)=>pickFile(accept,false,fn);
   bindLang($('#content'));$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>pick('.sbk,.json,application/octet-stream,application/json,*/*',importBackup);
   $('#cImp').onclick=()=>pick('.xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,*/*',async f=>{try{const r=await importFile(f);render();toast(`Imported ${r.added} rows from ${r.sheets} sheet(s) (${r.skipped} skipped)`)}catch(e){toast(e.message)}});
@@ -904,7 +903,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
   document.querySelectorAll('.chip button').forEach(b=>b.onclick=async()=>{S.data.categories[b.dataset.ty].splice(+b.dataset.i,1);await save();renderSettings()});
   const add=(inp,ty)=>async()=>{const v=$(inp).value.trim();if(!v||S.data.categories[ty].includes(v))return;S.data.categories[ty].push(v);await save();renderSettings()};
   $('#aE').onclick=add('#nE','expense');$('#aI').onclick=add('#nI','income');
-  $('#xLock').onclick=lock;$('#xUpd').onclick=checkUpdate;
+  $('#xLock').onclick=lock;
   $('#xWipe').onclick=async()=>{const v=(prompt(tr('This permanently erases all data on this device. Type DELETE to confirm.'))||'').trim().toLocaleUpperCase('tr').replace('İ','I');if(!['DELETE','SIL'].includes(v))return;localStorage.removeItem(VK);localStorage.removeItem(FK);const go=()=>location.reload();try{(await idb()).close();const r=indexedDB.deleteDatabase('securebudget');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,2000)}catch{go()}};
   $('#xPw').onclick=()=>{const o=modal(`<h3>Change master password</h3><label>Current password</label><input type="password" id="c0"><label>New password (min 8)</label><input type="password" id="c1"><label>Confirm new password</label><input type="password" id="c2"><div class="err" id="cE"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cX">Cancel</button><button id="cS">Change</button></div>`);
     $('#cX').onclick=closeModal;$('#cS').onclick=async()=>{const[a,b,c]=['#c0','#c1','#c2'].map(s=>$(s).value);
@@ -920,7 +919,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.
 $('#fab').onclick=()=>txForm();$('#lockBtn').onclick=lock;
 /* ---------- installable app (home-screen icon, offline) ---------- */
 let instEvt=null;
-function bindInst(){const lb=$('#lock .lockbox');if(lb&&!lb.querySelector('.ver'))lb.insertAdjacentHTML('beforeend',`<p class="hint ver" style="text-align:center;margin:12px 0 0">Version ${APP_VERSION}</p>`);const b=$('#lInst');if(!b)return;b.onclick=install;if((instEvt||isIOS()||location.protocol.startsWith('http'))&&!standalone())b.classList.remove('hide')}
+function bindInst(){const b=$('#lInst');if(!b)return;b.onclick=install;if((instEvt||isIOS()||location.protocol.startsWith('http'))&&!standalone())b.classList.remove('hide')}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('#instBtn').classList.remove('hide');$('#lInst')?.classList.remove('hide')});
 addEventListener('appinstalled',()=>{instEvt=null;$('#instBtn').classList.add('hide');toast('Installed — open it from your home screen')});
@@ -931,16 +930,7 @@ async function install(){if(isIOS()){modal(`<h3>📲 Add to Home Screen (iPhone 
 $('#instBtn').onclick=install;
 if(isIOS()&&!standalone()&&location.protocol.startsWith('http'))$('#instBtn').classList.remove('hide');
 document.documentElement.lang=LANG;trTree(document.body);watchLang();
-let swReg=null,wantReload=false,updateReady=false;
-if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
-  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
-  // a new version took over: reload right away if the app is locked (nothing lost) or the user asked for it
-  const hadCtl=!!navigator.serviceWorker.controller;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl&&!wantReload)return;const typing=!!($('#pw')?.value||$('#p1')?.value||$('#p2')?.value);if(wantReload||(!S.key&&!typing))location.reload();else{updateReady=true;toast('A new version is ready — Settings → Check for updates to load it')}});
-  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
-async function checkUpdate(){if(updateReady)return location.reload();if(!swReg&&'serviceWorker' in navigator)swReg=await navigator.serviceWorker.getRegistration().catch(()=>null);if(!swReg)return toast('Updates are checked automatically when the app opens');toast('Checking for updates…');wantReload=true;
-  try{await swReg.update();const w=swReg.installing||swReg.waiting;if(w){toast('Installing the new version — the app will reopen, then enter your password');w.postMessage('skipWaiting')}
-    setTimeout(()=>{if(wantReload){wantReload=false;toast(`You have the latest version (${APP_VERSION})`)}},6000)}catch{wantReload=false;toast('Could not check — are you online?')}}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 boot();
 </script>
 </body>
