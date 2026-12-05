@@ -1,6 +1,6 @@
 // SecureBudget service worker: keeps the app working offline and picks up new versions quickly.
 // It never sends or receives your budget data — that stays encrypted on the device.
-const CACHE = 'securebudget-v9';
+const CACHE = 'securebudget-v10';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 self.addEventListener('install', e => {
   // cache:'reload' bypasses the browser's HTTP cache so a new version never stores stale files
