@@ -31,7 +31,7 @@ button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
 header b{flex:1;font-size:18px}header button{padding:8px 12px;min-height:36px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:13px;padding:10px 4px}nav button.on{color:var(--acc)}
+nav button{flex:1;background:none;color:var(--mut);border-radius:0;font-size:12px;padding:8px 2px;min-width:0}nav button.on{color:var(--acc)}
 main{max-width:1100px;margin:0 auto;padding:14px 14px 96px}
 .filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:6px}
 .rangelbl{color:var(--mut);font-size:13px;margin:4px 2px 12px}
@@ -70,6 +70,12 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 6px;b
 .goal{padding:10px 0;border-bottom:1px solid var(--line)}.goal:last-child{border:0}.goal .row button{min-height:36px;padding:6px 10px;font-size:14px}
 .badge{display:inline-block;font-size:12px;padding:2px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);color:var(--mut)}
 .mrow{border-bottom:1px solid var(--line);padding:8px 0}.mrow .row{margin:4px 0}.mrow .mD{flex:0 0 auto}.mrow .mA{max-width:140px}
+.alerts{margin-bottom:12px}.alert{padding:10px 12px;border-radius:10px;margin-bottom:6px;font-size:14px;font-weight:600}.alert.warn{background:#fef3c7;color:#92400e}.alert.danger{background:#fee2e2;color:#991b1b}
+.lst{list-style:none;margin:8px 0 0;padding:0}.lst li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-bottom:1px solid var(--line)}.lst li:last-child{border:0}
+.lst input[type=checkbox]{width:24px;height:24px;min-height:0;flex:0 0 auto}.lst .lt{flex:1;min-width:0;cursor:text;outline:none}.lst li.done .lt{text-decoration:line-through;opacity:.5}.lst .lDel,.lst .rCal{flex:0 0 auto;min-height:36px;padding:4px 10px}
+.cardblk{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0}.cardblk .cName{cursor:pointer}.kv{display:flex;justify-content:space-between;font-size:14px;padding:3px 0}
+.cardblk .btns{margin-top:8px}.cardblk .btns button{min-height:40px;padding:6px 10px;font-size:14px}.mini{min-height:30px!important;padding:2px 10px!important;font-size:13px}.badge.warn{background:#fee2e2;color:#991b1b}.badge.ok{background:#d1fae5;color:#065f46}
+.btnlink{display:block;text-align:center;border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--acc);text-decoration:none;font-weight:600}
 .ocr summary{cursor:pointer;color:var(--mut);font-size:13px;margin-top:8px}.ocr pre{white-space:pre-wrap;font-size:12px;background:var(--bg);padding:8px;border-radius:8px;max-height:200px;overflow:auto}
 .langsw{display:flex;justify-content:center;gap:6px;margin-top:14px}.langsw button{min-height:34px;padding:4px 12px;font-size:13px}
 @media(min-width:900px){nav{top:0;bottom:0;right:auto;width:100px;flex-direction:column;justify-content:flex-start;border-top:0;border-right:1px solid var(--line);padding:70px 0 0}
@@ -89,6 +95,7 @@ main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env
     <button data-tab="tx">📋<br>Transactions</button>
     <button data-tab="rep">📈<br>Reports</button>
     <button data-tab="plan">🎯<br>Planner</button>
+    <button data-tab="track">📌<br>Tracker</button>
     <button data-tab="set">⚙️<br>Settings</button>
   </nav>
 </div>
@@ -294,7 +301,7 @@ const TRD={
 '✅ Affordable — your average monthly surplus is {0}':'✅ Karşılanabilir — ortalama aylık fazlanız {0}','⚠️ Short by {0}month.':'⚠️ Aylık eksik: {0}ay.',
 'The suggested cuts above ({0}month) help but are not enough — consider a later date.':'Yukarıdaki önerilen kesintiler ({0}ay) yardımcı olur ama yetmez — daha ileri bir tarih düşünün.',
 'The suggested cuts above ({0}month) would cover it.':'Yukarıdaki önerilen kesintiler ({0}ay) bunu karşılar.','Consider a later date or a smaller target.':'Daha ileri bir tarih veya daha küçük bir hedef düşünün.',
-'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','− Add as expense':'− Gider olarak ekle','+ Add as income':'+ Gelir olarak ekle','Type or say what you spent or earned first':'Önce harcamayı veya geliri yazın ya da söyleyin','🎤 Tap the microphone on your keyboard and say it, then press':'🎤 Klavyedeki mikrofona dokunup söyleyin, sonra','Add as expense':'Gider olarak ekle','or':'veya','Add as income':'Gelir olarak ekle','. Enter = detect automatically.':' düğmesine basın. Enter = otomatik algıla.','market {0} · maaş {1} · dün benzin {2}':'market {0} · maaş {1} · dün benzin {2}','− EXPENSE':'− GİDER','+ INCOME':'+ GELİR','App version {0}':'Uygulama sürümü {0}','Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
+'{0} transactions found':'{0} işlem bulundu','Check each line, then save all.':'Her satırı kontrol edin, sonra hepsini kaydedin.','Save all':'Hepsini kaydet','Saved {0} transactions':'{0} işlem kaydedildi','− Add as expense':'− Gider olarak ekle','+ Add as income':'+ Gelir olarak ekle','Type or say what you spent or earned first':'Önce harcamayı veya geliri yazın ya da söyleyin','🎤 Tap the microphone on your keyboard and say it, then press':'🎤 Klavyedeki mikrofona dokunup söyleyin, sonra','Add as expense':'Gider olarak ekle','or':'veya','Add as income':'Gelir olarak ekle','. Enter = detect automatically.':' düğmesine basın. Enter = otomatik algıla.','market {0} · maaş {1} · dün benzin {2}':'market {0} · maaş {1} · dün benzin {2}','− EXPENSE':'− GİDER','+ INCOME':'+ GELİR','Version {0}':'Sürüm {0}','🔄 Check for updates':'🔄 Güncellemeleri kontrol et','Updates are checked automatically when the app opens':'Güncellemeler uygulama açılınca kendiliğinden kontrol edilir','Checking for updates…':'Güncellemeler kontrol ediliyor…','You have the latest version ({0})':'En son sürümü kullanıyorsunuz ({0})','Installing the new version — the app will reopen, then enter your password':'Yeni sürüm yükleniyor — uygulama yeniden açılacak, sonra şifrenizi girin','Could not check — are you online?':'Kontrol edilemedi — internete bağlı mısınız?','A new version is ready — Settings → Check for updates to load it':'Yeni sürüm hazır — yüklemek için Ayarlar → Güncellemeleri kontrol et','App version {0}':'Uygulama sürümü {0}',"Tracker":"Takip","Me":"Ben","Cash":"Nakit","Bank account":"Banka hesabı","Debit card":"Banka kartı","💵 Cash":"💵 Nakit","🏦 Bank account":"🏦 Banka hesabı","🏦 Debit card":"🏦 Banka kartı","listeye süt ekle · yarın {0}'da doktoru hatırlat":"listeye süt ekle · yarın {0}'da doktoru hatırlat","Do it":"Uygula","Read a statement photo":"Ekstre fotoğrafı oku","🎤 Speak with the keyboard microphone: shopping list, to-dos, reminders, notes and card statements (e.g. “Garanti son ödeme {0} aralık borç {1} bin asgari {2} bin”).":"🎤 Klavye mikrofonuyla söyleyin: alışveriş listesi, yapılacaklar, hatırlatmalar, notlar ve kart ekstreleri (örn. “Garanti son ödeme {0} aralık borç {1} bin asgari {2} bin”).","💳 Credit cards":"💳 Kredi kartları","Add your credit cards to track debt, minimum payment and the last payment day.":"Borç, asgari ödeme ve son ödeme gününü takip etmek için kredi kartlarınızı ekleyin.","+ Add card":"+ Kart ekle","🛒 Shopping list":"🛒 Alışveriş listesi","Add item… (e.g. milk, bread)":"Ürün ekle… (örn. süt, ekmek)","The list is empty.":"Liste boş.","✅ To-do list":"✅ Yapılacaklar","Add a task…":"Görev ekle…","Nothing to do 🎉":"Yapılacak bir şey yok 🎉","⏰ Reminders & notes":"⏰ Hatırlatmalar ve notlar","🔔 Allow notifications while the app is open":"🔔 Uygulama açıkken bildirimlere izin ver","No reminders or notes.":"Hatırlatma veya not yok.","+ New reminder or note":"+ Yeni hatırlatma veya not","👛 Payment methods & people":"👛 Ödeme şekilleri ve kişiler","Used for “how was it paid” and “who paid” on each transaction.":"Her işlemde “nasıl ödendi” ve “kim ödedi” için kullanılır.","Payment methods":"Ödeme şekilleri","New account, e.g. Ziraat account":"Yeni hesap, örn. Ziraat hesabı","People":"Kişiler","Name, e.g. Ayşe":"İsim, örn. Ayşe","New card":"Yeni kart","Edit card":"Kartı düzenle","Card name":"Kart adı","e.g. Garanti Bonus":"örn. Garanti Bonus","Card limit (optional)":"Kart limiti (isteğe bağlı)","Enter the card name.":"Kart adını girin.","Debt to pay":"Ödenecek borç","Minimum still due":"Kalan asgari","Paid this period":"Bu dönem ödenen","No statement yet — add the total debt, minimum and last payment date.":"Henüz ekstre yok — toplam borcu, asgari tutarı ve son ödeme tarihini ekleyin.","Spent with this card this month: {0} · limit {1}":"Bu ay bu kartla harcanan: {0} · limit {1}","Spent with this card this month: {0}":"Bu ay bu kartla harcanan: {0}","+ Statement":"+ Ekstre","📷 Read":"📷 Oku","Card statement":"Kart ekstresi","Edit statement":"Ekstreyi düzenle","Card":"Kart","+ New card…":"+ Yeni kart…","Card name, e.g. Garanti Bonus":"Kart adı, örn. Garanti Bonus","Total statement debt":"Toplam ekstre borcu","Minimum payment":"Asgari ödeme","Last payment date":"Son ödeme tarihi","Already paid":"Ödenen","Enter the total debt.":"Toplam borcu girin.","Pick the last payment date.":"Son ödeme tarihini seçin.","{0} due in {1} days (minimum {2})":"{1} gün içinde {0} ödenecek (asgari {2})","{0} due today (minimum {1})":"Bugün {0} ödenecek (asgari {1})","{0} due tomorrow (minimum {1})":"Yarın {0} ödenecek (asgari {1})","payment overdue by {0} days — minimum {1}":"ödeme {0} gün gecikti — asgari {1}","{0} days left":"{0} gün kaldı","⏰ Due today":"⏰ Bugün son gün","⚠️ Overdue by {0} days":"⚠️ {0} gün gecikti","✅ Paid in full":"✅ Tamamı ödendi","Minimum paid · {0} days left":"Asgari ödendi · {0} gün kaldı","Minimum paid · due today":"Asgari ödendi · bugün son gün","Minimum paid · rest carried over":"Asgari ödendi · kalanı devretti","Statement debt":"Ekstre borcu","Paid":"Ödenen","Record payment":"Ödeme gir","Calendar":"Takvim","Statement saved":"Ekstre kaydedildi","Delete this statement?":"Bu ekstre silinsin mi?","Past statements":"Geçmiş ekstreler","Due":"Son gün","Debt":"Borç","📅 Add to your phone's calendar?":"📅 Telefonunuzun takvimine eklensin mi?","So the phone alarms you on time even when SecureBudget is closed.":"Böylece SecureBudget kapalıyken bile telefon zamanında hatırlatır.","📅 Phone calendar (iPhone, Samsung…)":"📅 Telefon takvimi (iPhone, Samsung…)","Google Calendar":"Google Takvim","Google Calendar receives only this reminder's title and time.":"Google Takvim’e yalnızca bu hatırlatmanın başlığı ve saati gider.","Not now":"Şimdi değil","Open the downloaded file to add it to your calendar":"Takvime eklemek için indirilen dosyayı açın","Record card payment":"Kart ödemesi gir","remaining {0}":"kalan {0}","Minimum {0}":"Asgari {0}","Full {0}":"Tamamı {0}","Amount paid":"Ödenen tutar","Paid from":"Nereden ödendi","Who paid":"Kim ödedi","Save payment":"Ödemeyi kaydet","Payment saved":"Ödeme kaydedildi","Card fully paid ✅":"Kart borcu tamamen ödendi ✅","Shopping list":"Alışveriş listesi","To-do list":"Yapılacaklar","Done":"Yapıldı","Check & save reminder":"Hatırlatmayı kontrol et ve kaydet","New reminder or note":"Yeni hatırlatma veya not","Edit reminder":"Hatırlatmayı düzenle","What":"Ne","Date (empty = note without reminder)":"Tarih (boş = hatırlatmasız not)","Time":"Saat","Repeat":"Tekrar","No repeat":"Tekrar yok","Every week":"Her hafta","Every month":"Her ay","Every year":"Her yıl","Write what to remember.":"Neyi hatırlamak istediğinizi yazın.","Reminder saved":"Hatırlatma kaydedildi","📝 Note":"📝 Not","Note saved":"Not kaydedildi","Done ✓ — removed in {0} s (untick to keep)":"Yapıldı ✓ — {0} sn sonra silinecek (tutmak için işareti kaldırın)","Done ✓":"Yapıldı ✓","Done — moved to the next date":"Yapıldı — bir sonraki tarihe alındı","Payment method / account":"Ödeme şekli / hesap","Who":"Kim","Expenses by payment method":"Ödeme şekline göre giderler","Expenses by who paid":"Kim ödediğine göre giderler","Not set":"Belirtilmemiş","🔍 Reading the statement on this device…":"🔍 Ekstre bu cihazda okunuyor…","Removed {0} item(s)":"{0} öğe silindi","Shopping list cleared":"Alışveriş listesi temizlendi","To-do list cleared":"Yapılacaklar temizlendi","Say what to add, e.g. “listeye süt ve ekmek ekle”":"Ne ekleneceğini söyleyin, örn. “listeye süt ve ekmek ekle”","Type or say a command first":"Önce bir komut yazın veya söyleyin","Not understood — try “listeye süt ekle” or “yarın {0}’da faturayı hatırlat”":"Anlaşılamadı — “listeye süt ekle” veya “yarın {0}’da faturayı hatırlat” deneyin","Delete this card? Its statements are kept in history.":"Bu kart silinsin mi? Ekstreleri geçmişte kalır.","🔁 weekly":"🔁 haftalık","🔁 monthly":"🔁 aylık","🔁 yearly":"🔁 yıllık","· 🔁 weekly":"· 🔁 haftalık","· 🔁 monthly":"· 🔁 aylık","· 🔁 yearly":"· 🔁 yıllık",'Add saving to':'Birikim ekle:','+ Add saving':'+ Birikim ekle','Goal saved':'Hedef kaydedildi','🎉 Goal reached!':'🎉 Hedefe ulaşıldı!','Amount':'Tutar','Saving added':'Birikim eklendi','Delete this goal?':'Bu hedef silinsin mi?',
 '🌐 Language / Dil':'🌐 Dil / Language','🔄 Sync between phone & tablet':'🔄 Telefon ve tablet eşitleme',
 'No internet is used. Export an encrypted sync file, send it to the other device (USB cable, Bluetooth, Quick Share or SD card), then import it there. Records are merged — nothing is duplicated, the newest edit wins, deletions carry over. Do it in both directions to keep both devices identical.':'İnternet kullanılmaz. Şifreli bir eşitleme dosyası oluşturun, diğer cihaza gönderin (USB kablo, Bluetooth, Quick Share, AirDrop veya SD kart) ve orada içe aktarın. Kayıtlar birleştirilir — hiçbir şey çiftlenmez, en yeni değişiklik geçerli olur, silinenler de aktarılır. İki cihazın aynı kalması için her iki yönde de yapın.',
 'Export encrypted sync file (.sbk)':'Şifreli eşitleme dosyası oluştur (.sbk)','Import & merge sync file':'Eşitleme dosyasını içe aktar ve birleştir',
@@ -342,6 +349,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const r2=n=>Math.round(n*100)/100;
+const APP_VERSION=9;
 
 /* ---------- language (English / Türkçe) ---------- */
 const LK='securebudget.lang';
@@ -424,7 +432,7 @@ function showUnlock(){
     catch{localStorage.setItem(FK,JSON.stringify({n:f.n+1,t:Date.now()}));$('#er').textContent='Wrong password.';$('#go').disabled=false;$('#go').textContent='Unlock';pw.value=''}}}
 function lock(){S={key:null,salt:null,iter:ITER,data:null};$('#content').innerHTML='';$('#filters').innerHTML='';closeModal();
   $('#app').classList.add('hide');showUnlock()}
-function enterApp(){$('#lock').classList.add('hide');$('#lock').innerHTML='';$('#app').classList.remove('hide');render();resetTimer()}
+function enterApp(){ensureData();$('#lock').classList.add('hide');$('#lock').innerHTML='';$('#app').classList.remove('hide');render();resetTimer()}
 
 /* auto-lock */
 let timer=null,hiddenAt=0;
@@ -449,7 +457,7 @@ function years(){const s=new Set([new Date().getFullYear()]);live().forEach(t=>s
 function allCats(){const c=S.data.categories;const s=new Set([...c.income,...c.expense]);live().forEach(t=>s.add(t.category));return[...s].sort()}
 function rangeLabel(){if(F.period==='all')return'All time';const[a,b]=range();return`${a.startsWith('0000')?'…':a} → ${b.startsWith('9999')?'…':b}`}
 function renderFilters(){
-  if(tab==='set'||tab==='plan'){$('#filters').innerHTML='';return}
+  if(tab==='set'||tab==='plan'||tab==='track'){$('#filters').innerHTML='';return}
   const o=(v,l,cur)=>`<option value="${esc(v)}"${String(cur)===String(v)?' selected':''}>${esc(l)}</option>`;
   $('#filters').innerHTML=`<div class="filters">
    <select id="fP">${PERIODS.map(([v,l])=>o(v,l,F.period)).join('')}</select>
@@ -476,20 +484,22 @@ function cardsHtml(l){const T=totals(l),rate=T.i>0?Math.round(T.n/T.i*100):0;
   <div class="card"><small>Savings rate · ${l.length} entries</small><div class="big">${rate}%</div></div></div>`}
 function monthly(l){const m={};l.forEach(t=>{const k=t.date.slice(0,7);m[k]=m[k]||{i:0,e:0};m[k][t.type==='income'?'i':'e']+=t.amount});return Object.entries(m).sort((a,b)=>b[0].localeCompare(a[0]))}
 function renderContent(){const c=$('#content'),l=filtered();
-  if(tab==='dash'){c.innerHTML=quickBar()+cardsHtml(l)+`<div class="grid2"><div class="panel"><h3>Top expenses</h3>${bars(byCat(l,'expense').slice(0,6),'exp')}</div>
+  if(tab==='dash'){c.innerHTML=alertsHtml()+quickBar()+cardsHtml(l)+`<div class="grid2"><div class="panel"><h3>Top expenses</h3>${bars(byCat(l,'expense').slice(0,6),'exp')}</div>
     <div class="panel"><h3>Recent transactions</h3>${l.slice(0,6).map(txRow).join('')||'<div class="empty">No transactions in this period. Tap + to add one.</div>'}</div></div>`}
   else if(tab==='tx'){c.innerHTML=quickBar()+`<div class="panel"><h3>${l.length} transactions · net ${money(totals(l).n)}</h3>${l.map(txRow).join('')||'<div class="empty">Nothing matches these filters.</div>'}</div>`}
   else if(tab==='rep'){const M=monthly(l),mx=Math.max(1,...M.map(([,v])=>Math.max(v.i,v.e)));
     c.innerHTML=cardsHtml(l)+`<div class="grid2"><div class="panel"><h3>Expenses by category</h3>${bars(byCat(l,'expense'),'exp')}</div>
     <div class="panel"><h3>Income by category</h3>${bars(byCat(l,'income'),'inc')}</div></div>
+    <div class="grid2"><div class="panel"><h3>Expenses by payment method</h3>${bars(byMethod(l),'exp')}</div><div class="panel"><h3>Expenses by who paid</h3>${bars(byPerson(l),'exp')}</div></div>
     <div class="panel"><h3>Month by month</h3>${M.length?`<table><tr><th>Month</th><th>Income</th><th>Expenses</th><th>Net</th></tr>${M.map(([k,v])=>`<tr><td>${k}<div class="track"><div class="fill inc" style="width:${v.i/mx*100}%"></div></div><div class="track"><div class="fill exp" style="width:${v.e/mx*100}%"></div></div></td><td class="inc">${money(v.i)}</td><td class="exp">${money(v.e)}</td><td class="${v.i-v.e>=0?'inc':'exp'}">${money(r2(v.i-v.e))}</td></tr>`).join('')}</table>`:'<div class="empty">No data</div>'}</div>
     <button class="ghost" id="expF">Export this filtered view (CSV)</button>`;
     $('#expF').onclick=()=>exportCSV(l,'filtered')}
   else if(tab==='plan')renderPlan();
+  else if(tab==='track')renderTrack();
   else renderSettings();
   bindQuick();
   c.querySelectorAll('.tx').forEach(e=>e.onclick=()=>txForm(S.data.txs.find(t=>t.id===e.dataset.id)))}
-function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$('#fab').classList.toggle('hide',tab==='set'||tab==='plan');renderFilters();renderContent()}
+function render(){document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));$('#fab').classList.toggle('hide',tab==='set'||tab==='plan'||tab==='track');renderFilters();renderContent()}
 
 /* ---------- modal & forms ---------- */
 function modal(html){closeModal();const o=document.createElement('div');o.className='ov';o.id='ov';o.innerHTML=`<div class="modal">${html}</div>`;
@@ -502,6 +512,7 @@ function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ym
    <label>Amount</label><input id="tA" inputmode="decimal" placeholder="0.00" value="${esc(t.amount)}">
    <label>Date</label><input id="tD" type="date" value="${esc(t.date)}">
    <label>Category</label><select id="tC"></select>
+   <div class="row"><div><label>Payment method / account</label><select id="tMe">${methodOpts(t.method)}</select></div><div><label>Who</label><select id="tPe">${peopleOpts(t.person)}</select></div></div>
    <label>Note</label><input id="tN" maxlength="200" value="${esc(t.note)}" placeholder="Optional">
    <label>Receipt photo (stored encrypted)</label>
    <div class="row"><button class="ghost" id="pCam" type="button">📷 Camera</button><button class="ghost" id="pGal" type="button">🖼️ Gallery</button></div>
@@ -524,7 +535,7 @@ function txForm(t,pre){const isNew=!t;t=t||Object.assign({type:'expense',date:ym
   $('#tX').onclick=closeModal;
   $('#tS').onclick=async()=>{const a=parseAmount($('#tA').value);if(!(a>0))return $('#tE').textContent='Enter a valid amount.';
     if(!$('#tD').value)return $('#tE').textContent='Pick a date.';
-    const rec={id:isNew?uid():t.id,type,amount:Math.abs(a),date:$('#tD').value,category:$('#tC').value,note:$('#tN').value.trim(),photo:photoChanged?!!photo:!!t.photo,updatedAt:Date.now()};
+    const rec={id:isNew?uid():t.id,type,amount:Math.abs(a),date:$('#tD').value,category:$('#tC').value,note:$('#tN').value.trim(),method:$('#tMe').value,person:$('#tPe').value,photo:photoChanged?!!photo:!!t.photo,updatedAt:Date.now()};
     $('#tS').disabled=true;
     try{if(photoChanged){photo?await savePhoto(rec.id,photo):await pDel(rec.id)}}catch{$('#tS').disabled=false;return $('#tE').textContent='Could not store the photo (storage full?).'}
     if(isNew)S.data.txs.push(rec);else Object.assign(S.data.txs.find(x=>x.id===t.id),rec);
@@ -564,7 +575,7 @@ function multiForm(items){const o=modal(`<h3>${items.length} transactions found<
   <label>Date</label><input type="date" id="mDt" value="${esc(items[0].date)}"><div id="mList"></div><div class="err" id="mE"></div>
   <div class="row" style="margin-top:12px"><button class="ghost" id="mX">Cancel</button><button id="mS">Save all</button></div>`);
   const L=$('#mList');
-  L.innerHTML=items.map((it,i)=>`<div class="mrow"><div class="row"><select class="mT"><option value="expense"${it.type==='expense'?' selected':''}>Expense</option><option value="income"${it.type==='income'?' selected':''}>Income</option></select>
+  L.innerHTML=items.map((it,i)=>`<div class="mrow" data-i="${i}"><div class="row"><select class="mT"><option value="expense"${it.type==='expense'?' selected':''}>Expense</option><option value="income"${it.type==='income'?' selected':''}>Income</option></select>
     <input class="mA" inputmode="decimal" value="${it.amount}" aria-label="Amount"><button class="ghost mD" type="button" aria-label="Remove">✕</button></div>
     <div class="row"><select class="mC"></select><input class="mN" maxlength="200" value="${esc(it.note)}" placeholder="Note"></div></div>`).join('');
   const fillC=(r,cat)=>{const ty=r.querySelector('.mT').value,cs=[...S.data.categories[ty]];if(cat&&!cs.includes(cat))cs.push(cat);
@@ -573,7 +584,7 @@ function multiForm(items){const o=modal(`<h3>${items.length} transactions found<
   $('#mX').onclick=closeModal;
   $('#mS').onclick=async()=>{const rows=[...L.querySelectorAll('.mrow')],date=$('#mDt').value;if(!date)return $('#mE').textContent='Pick a date.';
     const recs=[];for(const r of rows){const a=parseAmount(r.querySelector('.mA').value);if(!(a>0))return $('#mE').textContent='Enter a valid amount.';
-      recs.push({id:uid(),type:r.querySelector('.mT').value,amount:Math.abs(a),date,category:r.querySelector('.mC').value,note:r.querySelector('.mN').value.trim(),photo:false,updatedAt:Date.now()})}
+      recs.push({id:uid(),type:r.querySelector('.mT').value,amount:Math.abs(a),date,category:r.querySelector('.mC').value,note:r.querySelector('.mN').value.trim(),method:items[+r.dataset.i]?.method||'',person:items[+r.dataset.i]?.person||'p-me',photo:false,updatedAt:Date.now()})}
     if(!recs.length)return closeModal();S.data.txs.push(...recs);await save();closeModal();render();toast(`Saved ${recs.length} transactions`)}}
 function viewImg(src){const d=document.createElement('div');d.className='imgv';d.innerHTML=`<img src="${src}" alt="Receipt">`;d.onclick=()=>d.remove();document.body.appendChild(d)}
 
@@ -593,7 +604,7 @@ async function compressImage(file){const bmp=await loadBitmap(file,1400);const M
 function quickBar(){return`<div class="quick"><input id="qe" enterkeyhint="done" autocomplete="off" placeholder="market 250 · maaş 45000 · dün benzin 1500"><button class="ghost" id="qeS" title="Scan receipt">📷</button></div>
   <div class="qbtns"><button class="qexp" id="qeE">− Add as expense</button><button class="qinc" id="qeI">+ Add as income</button></div>
   <div class="rangelbl" style="margin-top:0">🎤 Tap the microphone on your keyboard and say it, then press <b>Add as expense</b> or <b>Add as income</b>. Enter = detect automatically.</div>`}
-function bindQuick(){const i=$('#qe');if(!i)return;const go=force=>{const v=i.value.trim();if(!v){i.focus();return toast('Type or say what you spent or earned first')}
+function bindQuick(){const i=$('#qe');if(!i)return;const go=force=>{const v=i.value.trim();if(!v){i.focus();return toast('Type or say what you spent or earned first')}if(!force&&runCommand(v)){i.value='';return}
     const ps=parseQuickAll(v,force);if(!ps.length)return toast('No amount found — try e.g. “market 250”');i.value='';ps.length>1?multiForm(ps):txForm(null,ps[0])};
   $('#qeE').onclick=()=>go('expense');$('#qeI').onclick=()=>go('income');$('#qeS').onclick=()=>pickFile('image/*',true,scanReceipt);i.onkeydown=e=>{if(e.key==='Enter')go(null)}}
 /* Quick / voice entry parser — Turkish + English. Handles number words ("iki yüz elli", "45 bin"),
@@ -668,7 +679,7 @@ function parseQuickAll(text,force){const T=qTok(text);if(!T.length)return[];cons
     const C=S.data.categories[type];category=category||(type==='income'?(C.includes('Other Income')?'Other Income':C[0]):(C.includes('Other')?'Other':C[0]));
     const note=seg.filter((t,i)=>{const gi=it.from+i;return!(gi>=it.s&&gi<it.end)&&!CURW.test(t.n)&&!CONW.test(t.n)&&!FILLW.test(t.n)&&!/^kurus/.test(t.n)&&!/^\d{1,2}[./]\d{1,2}([./]\d{2,4})?$/.test(t.n)})
       .map(t=>t.o.replace(/[,;.]+$/,'')).join(' ').trim();
-    return{type,amount:it.v,date,category,note}})}
+    return{type,amount:it.v,date,category,note,method:detectMethod(n)||detectMethod(all)||'',person:detectPerson(n)||detectPerson(all)||'p-me'}})}
 function parseQuick(text,force){return parseQuickAll(text,force)[0]||null}
 
 function askPassword(title,msg){return new Promise(res=>{const o=modal(`<h3>${esc(title)}</h3><p class="hint">${esc(msg)}</p><input type="password" id="aP" autocomplete="off"><div class="row" style="margin-top:12px"><button class="ghost" id="aX">Cancel</button><button id="aO">OK</button></div>`);
@@ -760,14 +771,14 @@ async function importRows(all){const isH=(h,k)=>HK[k].some(x=>norm(h).includes(x
   return{added,skipped}}
 function download(name,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
 function exportCSV(list,tag){const q=v=>`"${String(v).replace(/"/g,'""')}"`;
-  const csv='﻿Date,Type,Category,Amount,Note\n'+list.map(t=>[t.date,t.type,q(t.category),t.amount.toFixed(2),q(t.note||'')].join(',')).join('\n');
+  const csv='﻿Date,Type,Category,Amount,Note,Method,Who\n'+list.map(t=>[t.date,t.type,q(t.category),t.amount.toFixed(2),q(t.note||''),q(methodName(t.method)||''),q(t.person?(t.person==='p-me'?tr('Me'):personName(t.person)):'')].join(',')).join('\n');
   download(`SecureBudget-${tag}-${ymd(new Date())}.csv`,csv,'text/csv');toast('CSV exported — note: CSV files are NOT encrypted')}
 
 /* ---------- sync (encrypted backup + merge) ---------- */
 function merge(inc){const map=new Map(S.data.txs.map(t=>[t.id,t])),won=new Set();let added=0,updated=0;
   for(const t of inc.txs||[]){if(!t||!t.id||!/^\d{4}-\d{2}-\d{2}$/.test(t.date)||!(t.amount>=0))continue;const l=map.get(t.id);
     if(!l){map.set(t.id,t);added++;won.add(t.id)}else if((t.updatedAt||0)>(l.updatedAt||0)){map.set(t.id,t);updated++;won.add(t.id)}}
-  S.data.txs=[...map.values()];
+  S.data.txs=[...map.values()];mergeColl(inc);ensureData();
   if((inc.budgetsAt||0)>(S.data.budgetsAt||0)){S.data.budgets=inc.budgets||{};S.data.budgetsAt=inc.budgetsAt}
   const gm=new Map((S.data.goals||[]).map(g=>[g.id,g]));for(const g of inc.goals||[]){const l=gm.get(g.id);if(g&&g.id&&(!l||(g.updatedAt||0)>(l.updatedAt||0)))gm.set(g.id,g)}S.data.goals=[...gm.values()];for(const ty of['income','expense']){const s=new Set(S.data.categories[ty]);(inc.categories?.[ty]||[]).forEach(c=>s.add(c));S.data.categories[ty]=[...s]}
   return{added,updated,won}}
@@ -872,6 +883,262 @@ function goalForm(g){const isNew=!g;const d=new Date();d.setMonth(d.getMonth()+1
     const rec={id:isNew?uid():g.id,name,target,saved,date,updatedAt:Date.now()};if(isNew)S.data.goals.push(rec);else Object.assign(g,rec);await save();closeModal();renderPlan();toast('Goal saved')};
   if(!isNew)$('#gDel').onclick=async()=>{if(!confirm(tr('Delete this goal?')))return;Object.assign(g,{deleted:true,updatedAt:Date.now()});await save();closeModal();renderPlan()}}
 
+/* ---------- Tracker: payment methods, people, credit cards, reminders, notes, lists (all encrypted in the vault) ---------- */
+function ensureData(){const d=S.data;
+  if(!d.methods)d.methods=[{id:'m-cash',name:'Cash',kind:'cash',updatedAt:1},{id:'m-bank',name:'Bank account',kind:'bank',updatedAt:1},{id:'m-debit',name:'Debit card',kind:'bank',updatedAt:1}];
+  if(!d.people)d.people=[{id:'p-me',name:'Me',updatedAt:1}];
+  for(const k of['statements','reminders','lists'])if(!d[k])d[k]=[]}
+const alive=a=>(a||[]).filter(x=>x&&!x.deleted);
+const cardsList=()=>alive(S.data.methods).filter(m=>m.kind==='card');
+const methodName=id=>{const m=(S.data.methods||[]).find(x=>x.id===id);return m?m.name:''};
+const personName=id=>{const p=(S.data.people||[]).find(x=>x.id===id);return p?p.name:''};
+const daysTo=d=>Math.round((new Date(d+'T00:00')-new Date(ymd(new Date())+'T00:00'))/864e5);
+const fmtDate=d=>{try{return new Date(d+'T00:00').toLocaleDateString(LOC(),{day:'numeric',month:'long',year:'numeric'})}catch{return d}};
+function mergeColl(inc){for(const k of['methods','people','statements','reminders','lists']){const m=new Map((S.data[k]||[]).map(x=>[x.id,x]));
+  for(const x of inc[k]||[])if(x&&x.id){const l=m.get(x.id);if(!l||(x.updatedAt||0)>(l.updatedAt||0))m.set(x.id,x)}S.data[k]=[...m.values()]}}
+function methodOpts(sel){return`<option value="">—</option>`+alive(S.data.methods).map(m=>`<option value="${esc(m.id)}"${m.id===sel?' selected':''}>${m.kind==='card'?'💳 ':m.kind==='cash'?'💵 ':'🏦 '}${esc(m.name)}</option>`).join('')}
+function peopleOpts(sel){return alive(S.data.people).map(p=>`<option value="${esc(p.id)}"${p.id===(sel||'p-me')?' selected':''}>${esc(p.name)}</option>`).join('')}
+/* voice: which card/cash/bank and who */
+function detectMethod(n){const C=cardsList();
+  for(const c of C){const k=norm(c.name).split(' ').filter(w=>w.length>=3&&!/^(kart|karti|kredi|card|bank|banka)$/.test(w));if(k.length&&k.some(w=>new RegExp('(^|\\s)'+reEsc(w)).test(n)))return c.id}
+  if(/\b(kredi karti\w*|kartla|kart ile|kartimla|kartindan|credit card)\b/.test(n))return C.length?C[0].id:null;
+  if(/\b(nakit\w*|cash|elden|pesin)\b/.test(n)){const m=alive(S.data.methods).find(x=>x.kind==='cash');return m?.id||null}
+  if(/\b(banka karti\w*|debit)\b/.test(n)){const m=alive(S.data.methods).find(x=>x.id==='m-debit')||alive(S.data.methods).find(x=>x.kind==='bank');return m?.id||null}
+  if(/\b(havale\w*|eft|banka\w*|hesaptan|hesabimdan|iban|bank transfer)\b/.test(n)){const m=alive(S.data.methods).find(x=>x.id==='m-bank')||alive(S.data.methods).find(x=>x.kind==='bank');return m?.id||null}
+  return null}
+function detectPerson(n){for(const p of alive(S.data.people)){if(p.id==='p-me')continue;const k=norm(p.name);if(k.length>=3&&new RegExp('(^|\\s)'+reEsc(k)).test(n))return p.id}
+  return/\b(ben odedim|ben aldim|i paid)\b/.test(n)?'p-me':null}
+/* statements */
+function latestSt(cardId){return alive(S.data.statements).filter(s=>s.cardId===cardId).sort((a,b)=>b.due.localeCompare(a.due))[0]}
+function stState(s){const p=s.paid||0,dd=daysTo(s.due);
+  if(p>=s.total-0.005)return{k:'paid',lbl:'✅ Paid in full',cls:'ok'};
+  if(dd<0)return p>=s.min-0.005?{k:'minlate',lbl:'Minimum paid · rest carried over',cls:'warn'}:{k:'overdue',lbl:`⚠️ Overdue by ${-dd} days`,cls:'warn'};
+  if(p>=s.min-0.005&&s.min>0)return{k:'min',lbl:dd===0?'Minimum paid · due today':`Minimum paid · ${dd} days left`,cls:''};
+  return{k:'open',lbl:dd===0?'⏰ Due today':`${dd} days left`,cls:dd<=3?'warn':''}}
+function alertsList(){const out=[];
+  for(const c of cardsList()){const s=latestSt(c.id);if(!s)continue;const st=stState(s),left=Math.max(0,s.total-(s.paid||0)),dd=daysTo(s.due);
+    if(st.k==='overdue')out.push({lvl:'danger',nm:`💳 ${c.name}:`,txt:`payment overdue by ${-dd} days — minimum ${money(r2(Math.max(0,s.min-(s.paid||0))))}`});
+    else if((st.k==='open'||st.k==='min')&&dd<=7)out.push({lvl:dd<=2?'danger':'warn',nm:`💳 ${c.name}:`,txt:`${money(r2(left))} due ${dd===0?'today':dd===1?'tomorrow':`in ${dd} days`} (minimum ${money(s.min)})`})}
+  const now=new Date();
+  for(const r of alive(S.data.reminders).filter(r=>!r.done&&r.when)){const w=new Date(r.when);const h=(w-now)/36e5;
+    if(h<0)out.push({lvl:'danger',nm:`⏰ ${r.text}`,txt:`— ${fmtWhen(r.when)}`});else if(h<24)out.push({lvl:'warn',nm:`⏰ ${r.text}`,txt:`— ${fmtWhen(r.when)}`})}
+  return out}
+function alertsHtml(){const a=alertsList();return a.length?`<div class="alerts">${a.map(x=>`<div class="alert ${x.lvl}"><span data-nt>${esc(x.nm)}</span> <span>${esc(x.txt)}</span></div>`).join('')}</div>`:''}
+function fmtWhen(w){if(!w)return'';const d=new Date(w);try{return d.toLocaleString(LOC(),{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}catch{return w}}
+/* ---------- date / time words (Turkish + English) ---------- */
+const WDAYS={pazar:0,pazartesi:1,sali:2,carsamba:3,persembe:4,cuma:5,cumartesi:6,sunday:0,monday:1,tuesday:2,wednesday:3,thursday:4,friday:5,saturday:6};
+function parseWhen(T){const used=new Set(),now=new Date();let date=null,hh=null,mm=0,repeat='none',pm=0;
+  const n=i=>T[i]?.n||'';const mark=(...a)=>a.forEach(i=>used.add(i));const setD=d=>{date=ymd(d)};
+  for(let i=0;i<T.length;i++){const w=n(i);
+    if(/^(bugun\w*|today)$/.test(w)){setD(now);mark(i)}
+    else if(/^(yarin\w*|tomorrow)$/.test(w)){const d=new Date();d.setDate(d.getDate()+1);setD(d);mark(i)}
+    else if((w==='obur'||w==='ertesi')&&/^gun/.test(n(i+1))){const d=new Date();d.setDate(d.getDate()+2);setD(d);mark(i,i+1)}
+    else if(/^haftaya$|^next$/.test(w)&&!WDAYS[n(i+1)]){const d=new Date();d.setDate(d.getDate()+7);setD(d);mark(i);if(n(i+1)==='week')mark(i+1)}
+    else if(/^her$|^every$/.test(w)){const x=n(i+1);if(/^(ay|month)/.test(x)){repeat='monthly';mark(i,i+1)}else if(/^(hafta|week)/.test(x)){repeat='weekly';mark(i,i+1)}else if(/^(yil|sene|year)/.test(x)){repeat='yearly';mark(i,i+1)}}
+    else if(/^(aylik|monthly)$/.test(w)){repeat='monthly';mark(i)}
+    else{const wd=Object.keys(WDAYS).find(k=>w===k||(w.startsWith(k)&&w.length<=k.length+4&&k.length>=4));
+      if(wd!==undefined&&!(wd==='pazar'&&w.startsWith('pazartesi'))){const d=new Date();let add=(WDAYS[wd]-d.getDay()+7)%7;if(add===0)add=7;d.setDate(d.getDate()+add);setD(d);mark(i);if(/^gun/.test(n(i+1)))mark(i+1);continue}
+      let m;
+      if(m=w.match(/^(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?$/)){const D=+m[1],M=+m[2];if(D>=1&&D<=31&&M>=1&&M<=12){let y=m[3]?(m[3].length===2?2000+ +m[3]:+m[3]):now.getFullYear();
+          if(!m[3]&&new Date(y,M-1,D)<new Date(now.getFullYear(),now.getMonth(),now.getDate()))y++;date=`${y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}`;mark(i);continue}}
+      if(m=w.match(/^(\d{1,2})(?:'?\w{0,5})?$/)){const D=+m[1],mon=n(i+1).replace(/(da|de|ta|te|nda|nde|in|inda|inde)$/,'');const M=MONTHS[mon]||MONTHS[n(i+1)]||MONTHS[Object.keys(MONTHS).find(k=>k.length>=3&&n(i+1).startsWith(k))];
+        if(M&&D>=1&&D<=31){let y=now.getFullYear();let j=i+2;if(/^\d{4}$/.test(n(j))){y=+n(j);mark(j)}else if(new Date(y,M-1,D)<new Date(now.getFullYear(),now.getMonth(),now.getDate()))y++;
+          date=`${y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}`;mark(i,i+1);continue}}
+      if(m=w.match(/^(\d{1,2})'(i|si|u|su|inde|unde|sinde|sunde|nda|nde|inci|unci|uncu)$/)){const D=+m[1];if(D>=1&&D<=31){const d=new Date(now.getFullYear(),now.getMonth(),D);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setMonth(d.getMonth()+1);setD(d);mark(i);continue}}
+      if(/^ayin$/.test(w)&&(m=n(i+1).match(/^(\d{1,2})/))){const D=+m[1];const d=new Date(now.getFullYear(),now.getMonth(),D);if(d<new Date(now.getFullYear(),now.getMonth(),now.getDate()))d.setMonth(d.getMonth()+1);setD(d);mark(i,i+1);continue}
+      if(/^(sabah\w*|morning)$/.test(w)){mark(i);pm=0}else if(/^(oglen\w*|noon)$/.test(w)){mark(i);if(hh==null){hh=12}}
+      else if(/^(aksam\w*|evening|gece\w*|night)$/.test(w)){mark(i);pm=1}else if(w==='ogleden'&&/^sonra/.test(n(i+1))){mark(i,i+1);pm=1}else if(/^(pm)$/.test(w)){mark(i);pm=1}
+      else if(/^(saat\w*|at)$/.test(w)&&(m=n(i+1).match(/^(\d{1,2})(?:[:.](\d{2}))?/))){hh=+m[1];mm=+(m[2]||0);mark(i,i+1)}
+      else if(m=w.match(/^(\d{1,2})[:.](\d{2})(?:'?(da|de|ta|te))?$/)){if(+m[1]<24&&+m[2]<60){hh=+m[1];mm=+m[2];mark(i)}}
+      else if(m=w.match(/^(\d{1,2})'?(da|de|ta|te)$/)){if(+m[1]<=24){hh=+m[1];mm=0;mark(i)}}}}
+  if(hh!=null&&pm&&hh<12)hh+=12;
+  let time=hh!=null?`${String(hh%24).padStart(2,'0')}:${String(mm).padStart(2,'0')}`:null;
+  if(!date&&time){const d=new Date();const[a,b]=time.split(':').map(Number);d.setHours(a,b,0,0);if(d<new Date())d.setDate(d.getDate()+1);date=ymd(d)}
+  return{date,time,repeat,used}}
+/* ---------- voice / typed commands ---------- */
+const LISTW=/^(alisveris|market|liste\w*|ekle\w*|yaz\w*|lutfen|yapilacak\w*|alinacak\w*|todo|to-do|gorev\w*|isler\w*|add|to|the|shopping|list|my|please|onto|on)$/;
+function runCommand(text){const n=norm(text).replace(/[’]/g,"'");
+  if(/\b(ekstre\w*|son odeme|asgari|donem borc\w*|toplam borc\w*|kart borc\w*|minimum payment|statement)\b/.test(n))return cmdStatement(text),true;
+  if(/(hatirlat|animsat|remind)/.test(n))return cmdReminder(text,false),true;
+  if(/^(not al|not et|note|not:)|\bnot (al|et)\b|\bnotlara\b/.test(n))return cmdReminder(text,true),true;
+  if(/(alisveris|market) list|listeye|listesine|listeden|listeme|alinacak|shopping list/.test(n))return cmdList('shop',text),true;
+  if(/yapilacak|\btodo\b|to do|to-do|gorev|is listesi/.test(n))return cmdList('todo',text),true;
+  return false}
+async function cmdList(list,text){const n=norm(text);const T=qTok(text);
+  const removing=/\b(sil\w*|cikar\w*|kaldir\w*|remove|delete)\b/.test(n),clearing=/\b(temizle|bosalt|clear)\b/.test(n);
+  const words=T.filter(t=>!LISTW.test(t.n)&&!/^(sil\w*|cikar\w*|kaldir\w*|remove|delete|temizle|bosalt|clear|den|dan|from)$/.test(t.n)).map(t=>t.o).join(' ');
+  const items=words.split(/\s*(?:,|;|\bve\b|\band\b|\bile\b)\s*/i).map(x=>x.replace(/^[\s.:-]+|[\s.:'’-]+(yi|yı|i|ı|u|ü|ni|nı|den|dan)?$/gi,m=>m.match(/^[\s.:-]+$/)?'':'').trim()).filter(x=>x.length>0);
+  const L=alive(S.data.lists).filter(x=>x.list===list);
+  if(clearing){L.forEach(x=>Object.assign(x,{deleted:true,updatedAt:Date.now()}));await save();toast(list==='shop'?'Shopping list cleared':'To-do list cleared');return afterTrack()}
+  if(removing){let k=0;const stem=w=>{w=norm(w).replace(/[^a-z0-9 ]/g,'').trim();const b=w.replace(/(yi|yu|ni|nu|si|su|leri|lari|ler|lar|i|u|e|a)$/,'');return(b.length>=3?b:w).replace(/g$/,'k').replace(/b$/,'p').replace(/d$/,'t')};
+    for(const it of items){const q=stem(it);const hit=L.find(x=>{if(x.deleted)return false;const t=stem(x.text);return t===q||(q.length>=3&&(t.startsWith(q)||q.startsWith(t)))||lev1(t,q)<=1});if(hit){Object.assign(hit,{deleted:true,updatedAt:Date.now()});k++}}
+    await save();toast(`Removed ${k} item(s)`);return afterTrack()}
+  if(!items.length)return toast('Say what to add, e.g. “listeye süt ve ekmek ekle”');
+  for(const it of items)S.data.lists.push({id:uid(),list,text:it.charAt(0).toLocaleUpperCase(LOC())+it.slice(1),done:false,updatedAt:Date.now()});
+  await save();toast(`${list==='shop'?tr('Shopping list'):tr('To-do list')}: + ${items.join(', ')}`);afterTrack()}
+function cmdReminder(text,isNote){const T=qTok(text);const W=parseWhen(T);
+  const drop=/^(hatirlat\w*|animsat\w*|bana|beni|remind|me|to|not|al|et|note|notlara|ekle|lutfen|please|da|de)$/;
+  const rest=T.filter((t,i)=>!W.used.has(i)&&!drop.test(t.n)).map(t=>t.o).join(' ').replace(/^[\s:,.-]+|[\s:,.-]+$/g,'');
+  let date=W.date,time=W.time;if(!isNote&&!date){const d=new Date();d.setDate(d.getDate()+1);date=ymd(d);time=time||'09:00'}
+  remForm(null,{text:rest||text,date:date||'',time:date?(time||'09:00'):'',repeat:W.repeat})}
+function cmdStatement(text){const T=qTok(text),n=norm(text),runs=qRuns(T),W=parseWhen(T);let total=null,min=null;
+  const anchor=i=>{for(let k=i-1;k>=Math.max(0,i-4);k--){const w=T[k].n;if(/^(asgari|minimum|min)/.test(w))return'min';if(/^(toplam|donem|borc\w*|ekstre\w*|total|balance)/.test(w))return'total'}return null};
+  for(const r of runs){if([...Array(r.e-r.s).keys()].some(k=>W.used.has(r.s+k)))continue;const a=anchor(r.s);if(a==='min'&&min==null)min=r.v;else if(a==='total'&&total==null)total=r.v;else if(total==null)total=r.v;else if(min==null)min=r.v}
+  stForm(null,{cardId:detectMethod(n)||guessCardByBank(n),total,min,due:W.date||'',_bank:bankIn(n)})}
+const BANKS=['garanti','akbank','yapi kredi','is bankasi','isbank','ziraat','halkbank','vakifbank','qnb','finansbank','enpara','denizbank','teb','ing','hsbc','sekerbank','fibabanka','odeabank','kuveyt turk','albaraka','turkiye finans','vakif katilim','ziraat katilim','papara','axess','bonus','world','maximum','cardfinans','paraf','bankkart','advantage','wings'];
+function bankIn(n){return BANKS.find(b=>new RegExp('(^|\\s)'+reEsc(b)).test(n))||''}
+function guessCardByBank(n){const b=bankIn(n);if(!b)return cardsList().length===1?cardsList()[0].id:null;const c=cardsList().find(c=>norm(c.name+' '+(c.bank||'')).includes(b));return c?.id||null}
+function parseStatementLines(lines){const L=lines.map(l=>norm(l).replace(/(\d)\s*([.,])\s*(\d)/g,'$1$2$3'));let total=null,min=null,due=null;
+  const amts=s=>{const o=[];const re=/(\d{1,3}(?:[.,]\d{3})*|\d+)[.,](\d{2})(?!\d)/g;let m;while(m=re.exec(s)){const v=parseFloat(m[1].replace(/[.,]/g,'')+'.'+m[2]);if(v>0&&v<1e8)o.push(v)}return o};
+  const dt=s=>{const m=s.match(/(\d{1,2})[./-](\d{1,2})[./-](\d{4}|\d{2})(?!\d)/);if(!m)return null;const y=m[3].length===2?'20'+m[3]:m[3];const D=+m[1],M=+m[2];return D>=1&&D<=31&&M>=1&&M<=12?`${y}-${String(M).padStart(2,'0')}-${String(D).padStart(2,'0')}`:null};
+  L.forEach((s,i)=>{const nx=L[i+1]||'';
+    if(due==null&&/son o\w{0,2}e?me|o\w?deme tar|payment due|due date/.test(s))due=dt(s)||dt(nx);
+    if(min==null&&/\basg\w*|minimum|min\. ?odeme/.test(s)){const a=amts(s);min=a.length?a[a.length-1]:(amts(nx)[0]??null)}
+    if(total==null&&/donem bo\w*|toplam bo\w*|ekstre bo\w*|hesap kesim\w* bo\w*|guncel bo\w*|borcunuz|toplam tutar|statement balance|total due|new balance|odenmesi gereken/.test(s)&&!/\basg\w*|minimum/.test(s)){const a=amts(s);total=a.length?a[a.length-1]:(amts(nx)[0]??null)}});
+  if(total==null){const all=L.flatMap(amts);if(all.length)total=Math.max(...all)}
+  return{total,min,due,bank:bankIn(L.join(' '))}}
+/* ---------- forms ---------- */
+function stForm(s,pre){const isNew=!s;s=s||Object.assign({cardId:'',total:'',min:'',due:'',paid:0},pre||{});const C=cardsList();
+  modal(`<h3>${isNew?'Card statement':'Edit statement'}</h3>
+   <label>Card</label><select id="sC">${C.map(c=>`<option value="${esc(c.id)}"${c.id===s.cardId?' selected':''}>${esc(c.name)}</option>`).join('')}<option value="__new"${!C.length||(!s.cardId&&pre?._bank)?' selected':''}>+ New card…</option></select>
+   <input id="sNew" class="${!C.length||(!s.cardId&&pre?._bank)?'':'hide'}" placeholder="Card name, e.g. Garanti Bonus" value="${esc(pre?._bank?pre._bank.replace(/\b\w/g,x=>x.toUpperCase())+' ':'')}" style="margin-top:6px">
+   <label>Total statement debt</label><input id="sT" inputmode="decimal" value="${s.total??''}">
+   <label>Minimum payment</label><input id="sM" inputmode="decimal" value="${s.min??''}">
+   <label>Last payment date</label><input id="sD" type="date" value="${esc(s.due||'')}">
+   <label>Already paid</label><input id="sP" inputmode="decimal" value="${s.paid||0}">
+   ${pre?._ocr!=null?ocrBox(pre._ocr,s.total||null):''}<div class="err" id="sE"></div>
+   <div class="row" style="margin-top:12px">${isNew?'':'<button class="danger" id="sDel">Delete</button>'}<button class="ghost" id="sX">Cancel</button><button id="sS">Save</button></div>`);
+  $('#sC').onchange=()=>$('#sNew').classList.toggle('hide',$('#sC').value!=='__new');$('#sX').onclick=closeModal;
+  $('#sS').onclick=async()=>{let cardId=$('#sC').value;const total=parseAmount($('#sT').value),min=parseAmount($('#sM').value)||0,due=$('#sD').value,paid=parseAmount($('#sP').value)||0;
+    if(cardId==='__new'){const nm=$('#sNew').value.trim();if(!nm)return $('#sE').textContent='Enter the card name.';const c={id:uid(),name:nm,kind:'card',bank:bankIn(norm(nm)),updatedAt:Date.now()};S.data.methods.push(c);cardId=c.id}
+    if(!(total>0))return $('#sE').textContent='Enter the total debt.';if(!due)return $('#sE').textContent='Pick the last payment date.';
+    const rec={id:isNew?uid():s.id,cardId,total,min:Math.min(min,total),due,paid,payments:s.payments||[],updatedAt:Date.now()};
+    if(isNew)S.data.statements.push(rec);else Object.assign(S.data.statements.find(x=>x.id===s.id),rec);await save();closeModal();afterTrack();
+    toast('Statement saved');if(isNew)setTimeout(()=>calModal(`💳 ${methodName(cardId)}: last payment day (${money(total)})`,due,'10:00','none',1440),400)};
+  if(!isNew)$('#sDel').onclick=async()=>{if(!confirm(tr('Delete this statement?')))return;Object.assign(S.data.statements.find(x=>x.id===s.id),{deleted:true,updatedAt:Date.now()});await save();closeModal();afterTrack()}}
+function payForm(s){const left=r2(s.total-(s.paid||0)),minLeft=r2(Math.max(0,s.min-(s.paid||0)));
+  modal(`<h3>Record card payment</h3><p class="hint"><span data-nt>${esc(methodName(s.cardId))}</span> · <span>remaining ${money(left)}</span></p>
+   <div class="row"><button class="ghost" id="pMin" type="button">Minimum ${money(minLeft)}</button><button class="ghost" id="pAll" type="button">Full ${money(left)}</button></div>
+   <label>Amount paid</label><input id="pA" inputmode="decimal" value="${left}"><label>Date</label><input id="pD" type="date" value="${ymd(new Date())}">
+   <label>Paid from</label><select id="pF">${alive(S.data.methods).filter(m=>m.kind!=='card').map(m=>`<option value="${esc(m.id)}">${esc(m.name)}</option>`).join('')}</select>
+   <label>Who paid</label><select id="pW">${peopleOpts()}</select><div class="err" id="pE"></div>
+   <div class="row" style="margin-top:12px"><button class="ghost" id="pX">Cancel</button><button id="pS">Save payment</button></div>`);
+  $('#pMin').onclick=()=>$('#pA').value=minLeft;$('#pAll').onclick=()=>$('#pA').value=left;$('#pX').onclick=closeModal;
+  $('#pS').onclick=async()=>{const a=parseAmount($('#pA').value);if(!(a>0))return $('#pE').textContent='Enter a valid amount.';
+    const st=S.data.statements.find(x=>x.id===s.id);st.payments=[...(st.payments||[]),{amount:a,date:$('#pD').value,from:$('#pF').value,by:$('#pW').value}];st.paid=r2((st.paid||0)+a);st.updatedAt=Date.now();
+    await save();closeModal();afterTrack();toast(st.paid>=st.total-0.005?'Card fully paid ✅':'Payment saved')}}
+function cardForm(c){const isNew=!c;c=c||{name:'',bank:'',limit:''};
+  modal(`<h3>${isNew?'New card':'Edit card'}</h3><label>Card name</label><input id="cN" maxlength="40" value="${esc(c.name)}" placeholder="e.g. Garanti Bonus">
+   <label>Card limit (optional)</label><input id="cL" inputmode="decimal" value="${c.limit||''}"><div class="err" id="cE"></div>
+   <div class="row" style="margin-top:12px">${isNew?'':'<button class="danger" id="cDel">Delete</button>'}<button class="ghost" id="cX">Cancel</button><button id="cS">Save</button></div>`);
+  $('#cX').onclick=closeModal;
+  $('#cS').onclick=async()=>{const name=$('#cN').value.trim();if(!name)return $('#cE').textContent='Enter the card name.';const rec={name,bank:bankIn(norm(name)),limit:parseAmount($('#cL').value)||0,kind:'card',updatedAt:Date.now()};
+    if(isNew)S.data.methods.push(Object.assign({id:uid()},rec));else Object.assign(S.data.methods.find(x=>x.id===c.id),rec);await save();closeModal();afterTrack()};
+  if(!isNew)$('#cDel').onclick=async()=>{if(!confirm(tr('Delete this card? Its statements are kept in history.')))return;Object.assign(S.data.methods.find(x=>x.id===c.id),{deleted:true,updatedAt:Date.now()});await save();closeModal();afterTrack()}}
+function remForm(r,pre){const isNew=!r;const base=r?{text:r.text,date:(r.when||'').slice(0,10),time:(r.when||'').slice(11,16),repeat:r.repeat||'none'}:Object.assign({text:'',date:'',time:'',repeat:'none'},pre||{});
+  modal(`<h3>${isNew?(pre?'Check & save reminder':'New reminder or note'):'Edit reminder'}</h3>
+   <label>What</label><input id="rT" maxlength="200" value="${esc(base.text)}">
+   <div class="row"><div><label>Date (empty = note without reminder)</label><input id="rD" type="date" value="${esc(base.date)}"></div><div><label>Time</label><input id="rH" type="time" value="${esc(base.time||'09:00')}"></div></div>
+   <label>Repeat</label><select id="rR">${[['none','No repeat'],['weekly','Every week'],['monthly','Every month'],['yearly','Every year']].map(([v,l])=>`<option value="${v}"${v===base.repeat?' selected':''}>${l}</option>`).join('')}</select>
+   <div class="err" id="rE"></div><div class="row" style="margin-top:12px">${isNew?'':'<button class="danger" id="rDel">Delete</button>'}<button class="ghost" id="rX">Cancel</button><button id="rS">Save</button></div>`);
+  $('#rX').onclick=closeModal;
+  $('#rS').onclick=async()=>{const text=$('#rT').value.trim();if(!text)return $('#rE').textContent='Write what to remember.';const d=$('#rD').value,h=$('#rH').value||'09:00';
+    const rec={text,when:d?`${d}T${h}`:'',repeat:d?$('#rR').value:'none',done:false,updatedAt:Date.now()};
+    if(isNew)S.data.reminders.push(Object.assign({id:uid()},rec));else Object.assign(S.data.reminders.find(x=>x.id===r.id),rec);await save();closeModal();afterTrack();
+    toast(d?'Reminder saved':'Note saved');if(d)setTimeout(()=>calModal(text,d,h,rec.repeat,0),400)};
+  if(!isNew)$('#rDel').onclick=async()=>{Object.assign(S.data.reminders.find(x=>x.id===r.id),{deleted:true,updatedAt:Date.now()});await save();closeModal();afterTrack()}}
+/* ---------- phone calendar (.ics) / Google Calendar ---------- */
+function icsText(title,date,time,repeat,alarmMin){const dt=(date+'T'+(time||'09:00')).replace(/[-:]/g,'')+'00',p=x=>String(x).padStart(2,'0');
+  const d0=new Date(`${date}T${time||'09:00'}`),d1=new Date(d0.getTime()+30*6e4),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const esc2=s=>String(s).replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n'),now=new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z';
+  const rr={weekly:'RRULE:FREQ=WEEKLY\r\n',monthly:'RRULE:FREQ=MONTHLY\r\n',yearly:'RRULE:FREQ=YEARLY\r\n'}[repeat]||'';
+  return`BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SecureBudget//EN\r\nCALSCALE:GREGORIAN\r\nBEGIN:VEVENT\r\nUID:${uid()}@securebudget\r\nDTSTAMP:${now}\r\nDTSTART:${f(d0)}\r\nDTEND:${f(d1)}\r\n${rr}SUMMARY:${esc2(title)}\r\nBEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc2(title)}\r\nTRIGGER:-PT${alarmMin||0}M\r\nEND:VALARM\r\n${alarmMin?`BEGIN:VALARM\r\nACTION:DISPLAY\r\nDESCRIPTION:${esc2(title)}\r\nTRIGGER:PT0M\r\nEND:VALARM\r\n`:''}END:VEVENT\r\nEND:VCALENDAR\r\n`}
+function calModal(title,date,time,repeat,alarmMin){if(!date)return;
+  const p=x=>String(x).padStart(2,'0'),d0=new Date(`${date}T${time||'09:00'}`),d1=new Date(d0.getTime()+30*6e4),f=d=>`${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}T${p(d.getHours())}${p(d.getMinutes())}00`;
+  const g='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(d0)+'/'+f(d1)+({weekly:'&recur=RRULE:FREQ%3DWEEKLY',monthly:'&recur=RRULE:FREQ%3DMONTHLY',yearly:'&recur=RRULE:FREQ%3DYEARLY'}[repeat]||'');
+  modal(`<h3>📅 Add to your phone's calendar?</h3><p class="hint">So the phone alarms you on time even when SecureBudget is closed.</p>
+   <button id="kI" style="width:100%;margin-bottom:8px">📅 Phone calendar (iPhone, Samsung…)</button>
+   <a href="${esc(g)}" target="_blank" rel="noopener noreferrer" id="kG" class="btnlink">Google Calendar</a>
+   <p class="hint">Google Calendar receives only this reminder's title and time.</p><button class="ghost" id="kX" style="width:100%">Not now</button>`);
+  $('#kI').onclick=()=>{download('SecureBudget-reminder.ics',icsText(title,date,time,repeat,alarmMin),'text/calendar');closeModal();toast('Open the downloaded file to add it to your calendar')};
+  $('#kG').onclick=()=>setTimeout(closeModal,300);$('#kX').onclick=closeModal}
+/* ---------- in-app alerts while the app is open ---------- */
+const notified=new Set();
+function checkDue(){if(!S.key)return;const now=Date.now();
+  for(const r of alive(S.data.reminders))if(!r.done&&r.when&&new Date(r.when).getTime()<=now&&!notified.has(r.id+r.when)){notified.add(r.id+r.when);toast(`⏰ ${r.text}`);
+    try{if('Notification' in window&&Notification.permission==='granted')navigator.serviceWorker?.ready.then(g=>g.showNotification('SecureBudget',{body:r.text,tag:r.id})).catch(()=>{})}catch{}}}
+setInterval(checkDue,60000);
+function afterTrack(){if(S.key&&(tab==='track'||tab==='dash'))render()}
+/* ---------- Tracker screen ---------- */
+function listHtml(list){const L=alive(S.data.lists).filter(x=>x.list===list);
+  return`<div class="row"><input class="lIn" data-list="${list}" placeholder="${list==='shop'?'Add item… (e.g. milk, bread)':'Add a task…'}"><button class="lAdd" data-list="${list}" style="flex:0">Add</button></div>
+  <ul class="lst">${L.map(x=>`<li data-id="${x.id}"><input type="checkbox" class="lChk" aria-label="Done"><span class="lt" data-nt>${esc(x.text)}</span><button class="ghost lDel" aria-label="Delete">✕</button></li>`).join('')||`<li class="empty">${list==='shop'?'The list is empty.':'Nothing to do 🎉'}</li>`}</ul>`}
+function renderTrack(){ensureData();const c=$('#content'),C=cardsList();
+  let totDebt=0,totMin=0,totPaid=0;const blocks=C.map(cd=>{const s=latestSt(cd.id);const k=mk(new Date());
+    const spent=r2(live().filter(t=>t.type==='expense'&&t.method===cd.id&&t.date.startsWith(k)).reduce((a,t)=>a+t.amount,0));
+    if(s){totDebt+=Math.max(0,s.total-(s.paid||0));totMin+=Math.max(0,s.min-(s.paid||0));totPaid+=s.paid||0}
+    const st=s&&stState(s),pct=s?Math.min(100,(s.paid||0)/s.total*100):0;
+    const hist=alive(S.data.statements).filter(x=>x.cardId===cd.id).sort((a,b)=>b.due.localeCompare(a.due));
+    return`<div class="cardblk"><div class="bl"><b class="cName" data-card="${cd.id}" data-nt>💳 ${esc(cd.name)}</b>${st?`<span class="badge ${st.cls}">${esc(st.lbl)}</span>`:''}</div>
+     ${s?`<div class="kv"><span>Statement debt</span><b>${money(s.total)}</b></div><div class="kv"><span>Minimum payment</span><b>${money(s.min)}</b></div>
+       <div class="kv"><span>Last payment date</span><b>${esc(fmtDate(s.due))}</b></div><div class="kv"><span>Paid</span><b class="inc">${money(s.paid||0)}</b></div>
+       <div class="track"><div class="fill inc" style="width:${pct}%"></div></div>`:'<p class="hint">No statement yet — add the total debt, minimum and last payment date.</p>'}
+     <small class="hint">Spent with this card this month: ${money(spent)}${cd.limit?` · limit ${money(cd.limit)}`:''}</small>
+     <div class="row btns"><button class="ghost" data-stadd="${cd.id}">+ Statement</button><button class="ghost" data-stcam="${cd.id}">📷 Read</button>${s?`<button data-pay="${s.id}">Record payment</button><button class="ghost" data-cal="${s.id}" aria-label="Calendar">📅</button>`:''}</div>
+     ${hist.length>1?`<details><summary class="hint">Past statements</summary><table><tr><th>Due</th><th>Debt</th><th>Paid</th><th></th></tr>${hist.map(h=>`<tr><td>${esc(h.due)}</td><td>${money(h.total)}</td><td>${money(h.paid||0)}</td><td><button class="ghost mini" data-stedit="${h.id}">Edit</button></td></tr>`).join('')}</table></details>`:s?`<button class="ghost mini" data-stedit="${s.id}">Edit statement</button>`:''}</div>`}).join('');
+  const rem=alive(S.data.reminders).sort((a,b)=>(a.when||'9999').localeCompare(b.when||'9999'));
+  c.innerHTML=`<div class="quick"><input id="cmd" enterkeyhint="go" autocomplete="off" placeholder="listeye süt ekle · yarın 10'da doktoru hatırlat"><button id="cmdB" style="flex:0 0 auto">Do it</button><button class="ghost" id="cmdS" title="Read a statement photo">📷</button></div>
+   <div class="rangelbl" style="margin-top:0">🎤 Speak with the keyboard microphone: shopping list, to-dos, reminders, notes and card statements (e.g. “Garanti son ödeme 15 aralık borç 12 bin asgari 4 bin”).</div>
+   ${alertsHtml()}
+   <div class="panel"><h3>💳 Credit cards</h3>${C.length?`<div class="cards"><div class="card"><small>Debt to pay</small><div class="big exp">${money(r2(totDebt))}</div></div><div class="card"><small>Minimum still due</small><div class="big">${money(r2(totMin))}</div></div><div class="card"><small>Paid this period</small><div class="big inc">${money(r2(totPaid))}</div></div></div>`:''}
+    ${blocks||'<p class="hint">Add your credit cards to track debt, minimum payment and the last payment day.</p>'}<button id="cAdd" style="width:100%;margin-top:8px">+ Add card</button></div>
+   <div class="grid2"><div class="panel"><h3>🛒 Shopping list</h3>${listHtml('shop')}</div><div class="panel"><h3>✅ To-do list</h3>${listHtml('todo')}</div></div>
+   <div class="panel"><h3>⏰ Reminders & notes</h3>${'Notification' in window&&Notification.permission==='default'?'<button class="ghost" id="nPerm" style="width:100%;margin-bottom:8px">🔔 Allow notifications while the app is open</button>':''}
+    <ul class="lst">${rem.map(r=>`<li data-rid="${r.id}"><input type="checkbox" class="rChk" aria-label="Done"><span class="lt rEdit"><span data-nt>${esc(r.text)}</span><small class="hint" style="display:block">${r.when?esc(fmtWhen(r.when))+(r.repeat&&r.repeat!=='none'?` · <span>🔁 ${r.repeat==='weekly'?'weekly':r.repeat==='monthly'?'monthly':'yearly'}</span>`:''):'📝 Note'}</small></span>${r.when?`<button class="ghost rCal" aria-label="Calendar">📅</button>`:''}</li>`).join('')||'<li class="empty">No reminders or notes.</li>'}</ul>
+    <button class="ghost" id="rAdd" style="width:100%;margin-top:8px">+ New reminder or note</button></div>
+   <div class="panel"><h3>👛 Payment methods & people</h3><p class="hint">Used for “how was it paid” and “who paid” on each transaction.</p>
+    <b>Payment methods</b><div class="chips">${alive(S.data.methods).filter(m=>m.kind!=='card').map(m=>`<span class="chip">${m.kind==='cash'?'💵':'🏦'} <span data-nt>${esc(tr(m.name))}</span><button data-mdel="${m.id}" aria-label="Remove">✕</button></span>`).join('')}</div>
+    <div class="row"><input id="nMeth" placeholder="New account, e.g. Ziraat account"><button id="aMeth" style="flex:0">Add</button></div>
+    <b style="display:block;margin-top:12px">People</b><div class="chips">${alive(S.data.people).map(p=>`<span class="chip"><span data-nt>${esc(p.id==='p-me'?tr('Me'):p.name)}</span>${p.id==='p-me'?'':`<button data-pdel="${p.id}" aria-label="Remove">✕</button>`}</span>`).join('')}</div>
+    <div class="row"><input id="nPers" placeholder="Name, e.g. Ayşe"><button id="aPers" style="flex:0">Add</button></div></div>`;
+  const cmd=$('#cmd'),go=()=>{const v=cmd.value.trim();if(!v)return toast('Type or say a command first');cmd.value='';if(!runCommand(v)){const ps=parseQuickAll(v);if(ps.length)ps.length>1?multiForm(ps):txForm(null,ps[0]);else toast('Not understood — try “listeye süt ekle” or “yarın 10’da faturayı hatırlat”')}};
+  $('#cmdB').onclick=go;cmd.onkeydown=e=>{if(e.key==='Enter')go()};$('#cmdS').onclick=()=>pickFile('image/*',true,f=>scanStatement(f,null));
+  $('#cAdd').onclick=()=>cardForm();
+  c.querySelectorAll('.cName').forEach(b=>b.onclick=()=>cardForm(S.data.methods.find(x=>x.id===b.dataset.card)));
+  c.querySelectorAll('[data-stadd]').forEach(b=>b.onclick=()=>stForm(null,{cardId:b.dataset.stadd}));
+  c.querySelectorAll('[data-stcam]').forEach(b=>b.onclick=()=>pickFile('image/*',true,f=>scanStatement(f,b.dataset.stcam)));
+  c.querySelectorAll('[data-stedit]').forEach(b=>b.onclick=()=>stForm(S.data.statements.find(x=>x.id===b.dataset.stedit)));
+  c.querySelectorAll('[data-pay]').forEach(b=>b.onclick=()=>payForm(S.data.statements.find(x=>x.id===b.dataset.pay)));
+  c.querySelectorAll('[data-cal]').forEach(b=>b.onclick=()=>{const s=S.data.statements.find(x=>x.id===b.dataset.cal);calModal(`💳 ${methodName(s.cardId)}: last payment day (${money(s.total)})`,s.due,'10:00','none',1440)});
+  c.querySelectorAll('.lAdd').forEach(b=>b.onclick=async()=>{const inp=c.querySelector(`.lIn[data-list="${b.dataset.list}"]`);const v=inp.value.trim();if(!v)return;
+    v.split(/\s*,\s*/).filter(Boolean).forEach(x=>S.data.lists.push({id:uid(),list:b.dataset.list,text:x,done:false,updatedAt:Date.now()}));await save();renderTrack()});
+  c.querySelectorAll('.lIn').forEach(i=>i.onkeydown=e=>{if(e.key==='Enter')c.querySelector(`.lAdd[data-list="${i.dataset.list}"]`).click()});
+  c.querySelectorAll('.lst li[data-id]').forEach(li=>{const it=S.data.lists.find(x=>x.id===li.dataset.id);
+    li.querySelector('.lChk').onchange=e=>{li.classList.toggle('done',e.target.checked);clearTimeout(li._t);
+      if(e.target.checked){toast('Done ✓ — removed in 3 s (untick to keep)');li._t=setTimeout(async()=>{Object.assign(it,{done:true,deleted:true,updatedAt:Date.now()});await save();if(tab==='track')renderTrack()},3000)}};
+    li.querySelector('.lDel').onclick=async()=>{Object.assign(it,{deleted:true,updatedAt:Date.now()});await save();renderTrack()};
+    const sp=li.querySelector('.lt');sp.onclick=()=>{if(sp.isContentEditable)return;sp.contentEditable='true';sp.focus();
+      const fin=async()=>{sp.contentEditable='false';const v=sp.textContent.trim();if(v&&v!==it.text){it.text=v;it.updatedAt=Date.now();await save()}else sp.textContent=it.text};
+      sp.onblur=fin;sp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();sp.blur()}}}});
+  c.querySelectorAll('.lst li[data-rid]').forEach(li=>{const r=S.data.reminders.find(x=>x.id===li.dataset.rid);
+    li.querySelector('.rEdit').onclick=()=>remForm(r);li.querySelector('.rCal')?.addEventListener('click',()=>calModal(r.text,r.when.slice(0,10),r.when.slice(11,16),r.repeat,0));
+    li.querySelector('.rChk').onchange=e=>{li.classList.toggle('done',e.target.checked);clearTimeout(li._t);if(!e.target.checked)return;
+      li._t=setTimeout(async()=>{if(r.when&&r.repeat&&r.repeat!=='none'){const d=new Date(r.when);if(r.repeat==='weekly')d.setDate(d.getDate()+7);else if(r.repeat==='monthly')d.setMonth(d.getMonth()+1);else d.setFullYear(d.getFullYear()+1);
+          r.when=`${ymd(d)}T${r.when.slice(11,16)}`;r.updatedAt=Date.now();toast('Done — moved to the next date')}else{Object.assign(r,{done:true,deleted:true,updatedAt:Date.now()});toast('Done ✓')}
+        await save();if(tab==='track')renderTrack()},1500)}});
+  $('#rAdd').onclick=()=>remForm();
+  $('#nPerm')?.addEventListener('click',async()=>{try{await Notification.requestPermission()}catch{}renderTrack()});
+  $('#aMeth').onclick=async()=>{const v=$('#nMeth').value.trim();if(!v)return;S.data.methods.push({id:uid(),name:v,kind:/nakit|cash/i.test(v)?'cash':'bank',updatedAt:Date.now()});await save();renderTrack()};
+  $('#aPers').onclick=async()=>{const v=$('#nPers').value.trim();if(!v)return;S.data.people.push({id:uid(),name:v,updatedAt:Date.now()});await save();renderTrack()};
+  c.querySelectorAll('[data-mdel]').forEach(b=>b.onclick=async()=>{Object.assign(S.data.methods.find(x=>x.id===b.dataset.mdel),{deleted:true,updatedAt:Date.now()});await save();renderTrack()});
+  c.querySelectorAll('[data-pdel]').forEach(b=>b.onclick=async()=>{Object.assign(S.data.people.find(x=>x.id===b.dataset.pdel),{deleted:true,updatedAt:Date.now()});await save();renderTrack()})}
+async function scanStatement(file,cardId){const tt=document.createElement('div');tt.className='toast';tt.textContent='🔍 Reading the statement on this device…';document.body.appendChild(tt);
+  let r={total:null,min:null,due:null,bank:''},text='';try{await new Promise(x=>setTimeout(x,60));const lines=await OCREngine.recognizeFile(file);text=lines.join('\n');r=parseStatementLines(lines)}catch{toast('Could not read this photo')}finally{tt.remove()}
+  stForm(null,{cardId:cardId||guessCardByBank(r.bank||''),total:r.total,min:r.min,due:r.due||'',_bank:cardId?'':r.bank,_ocr:text})}
+/* ---------- report helpers ---------- */
+function byMethod(l){const m={};l.filter(t=>t.type==='expense').forEach(t=>{const k=t.method?methodName(t.method)||'—':'Not set';m[k]=(m[k]||0)+t.amount});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+function byPerson(l){const m={};l.filter(t=>t.type==='expense').forEach(t=>{const k=t.person?(t.person==='p-me'?tr('Me'):personName(t.person))||'—':'Not set';m[k]=(m[k]||0)+t.amount});return Object.entries(m).sort((a,b)=>b[1]-a[1])}
+
 /* ---------- settings ---------- */
 function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleString(LOC()):'never';
   const curs=['TRY','USD','EUR','GBP','CHF','SAR','AED','JPY','CAD','AUD'];if(!curs.includes(st.currency))curs.push(st.currency);
@@ -893,7 +1160,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
    <b class="inc" style="display:block;margin-top:12px">Income</b><div class="chips">${chips('income')}</div><div class="row"><input id="nI" placeholder="New income category"><button id="aI" style="flex:0">Add</button></div></div>
   <div class="panel set"><h3>🛡️ Security</h3>
    <p class="hint">AES-256-GCM encryption · PBKDF2-SHA256 key (${S.iter.toLocaleString(LOC())} iterations) · receipt photos encrypted the same way · no network access (blocked by Content-Security-Policy) · brute-force delay on wrong passwords. ${live().length} transactions stored.</p>
-   <p class="hint">App version 7</p><button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
+   <p class="hint">App version ${APP_VERSION}</p><button class="ghost" id="xUpd">🔄 Check for updates</button><button class="ghost" id="xPw">Change master password</button><button class="ghost" id="xLock">Lock now</button><button class="danger" id="xWipe">Erase all data on this device</button></div>`;
   const pick=(accept,fn)=>pickFile(accept,false,fn);
   bindLang($('#content'));$('#sExp').onclick=exportBackup;$('#sImp').onclick=()=>pick('.sbk,.json,application/octet-stream,application/json,*/*',importBackup);
   $('#cImp').onclick=()=>pick('.xlsx,.csv,.txt,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,text/plain,*/*',async f=>{try{const r=await importFile(f);render();toast(`Imported ${r.added} rows from ${r.sheets} sheet(s) (${r.skipped} skipped)`)}catch(e){toast(e.message)}});
@@ -903,7 +1170,7 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
   document.querySelectorAll('.chip button').forEach(b=>b.onclick=async()=>{S.data.categories[b.dataset.ty].splice(+b.dataset.i,1);await save();renderSettings()});
   const add=(inp,ty)=>async()=>{const v=$(inp).value.trim();if(!v||S.data.categories[ty].includes(v))return;S.data.categories[ty].push(v);await save();renderSettings()};
   $('#aE').onclick=add('#nE','expense');$('#aI').onclick=add('#nI','income');
-  $('#xLock').onclick=lock;
+  $('#xLock').onclick=lock;$('#xUpd').onclick=checkUpdate;
   $('#xWipe').onclick=async()=>{const v=(prompt(tr('This permanently erases all data on this device. Type DELETE to confirm.'))||'').trim().toLocaleUpperCase('tr').replace('İ','I');if(!['DELETE','SIL'].includes(v))return;localStorage.removeItem(VK);localStorage.removeItem(FK);const go=()=>location.reload();try{(await idb()).close();const r=indexedDB.deleteDatabase('securebudget');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,2000)}catch{go()}};
   $('#xPw').onclick=()=>{const o=modal(`<h3>Change master password</h3><label>Current password</label><input type="password" id="c0"><label>New password (min 8)</label><input type="password" id="c1"><label>Confirm new password</label><input type="password" id="c2"><div class="err" id="cE"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cX">Cancel</button><button id="cS">Change</button></div>`);
     $('#cX').onclick=closeModal;$('#cS').onclick=async()=>{const[a,b,c]=['#c0','#c1','#c2'].map(s=>$(s).value);
@@ -919,7 +1186,7 @@ document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.
 $('#fab').onclick=()=>txForm();$('#lockBtn').onclick=lock;
 /* ---------- installable app (home-screen icon, offline) ---------- */
 let instEvt=null;
-function bindInst(){const b=$('#lInst');if(!b)return;b.onclick=install;if((instEvt||isIOS()||location.protocol.startsWith('http'))&&!standalone())b.classList.remove('hide')}
+function bindInst(){const lb=$('#lock .lockbox');if(lb&&!lb.querySelector('.ver'))lb.insertAdjacentHTML('beforeend',`<p class="hint ver" style="text-align:center;margin:12px 0 0">Version ${APP_VERSION}</p>`);const b=$('#lInst');if(!b)return;b.onclick=install;if((instEvt||isIOS()||location.protocol.startsWith('http'))&&!standalone())b.classList.remove('hide')}
 const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('#instBtn').classList.remove('hide');$('#lInst')?.classList.remove('hide')});
 addEventListener('appinstalled',()=>{instEvt=null;$('#instBtn').classList.add('hide');toast('Installed — open it from your home screen')});
@@ -930,7 +1197,16 @@ async function install(){if(isIOS()){modal(`<h3>📲 Add to Home Screen (iPhone 
 $('#instBtn').onclick=install;
 if(isIOS()&&!standalone()&&location.protocol.startsWith('http'))$('#instBtn').classList.remove('hide');
 document.documentElement.lang=LANG;trTree(document.body);watchLang();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+let swReg=null,wantReload=false,updateReady=false;
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{swReg=r;r.update().catch(()=>{})}).catch(()=>{});
+  // a new version took over: reload right away if the app is locked (nothing lost) or the user asked for it
+  const hadCtl=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(!hadCtl&&!wantReload)return;const typing=!!($('#pw')?.value||$('#p1')?.value||$('#p2')?.value);if(wantReload||(!S.key&&!typing))location.reload();else{updateReady=true;toast('A new version is ready — Settings → Check for updates to load it')}});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&swReg)swReg.update().catch(()=>{})})}
+async function checkUpdate(){if(updateReady)return location.reload();if(!swReg&&'serviceWorker' in navigator)swReg=await navigator.serviceWorker.getRegistration().catch(()=>null);if(!swReg)return toast('Updates are checked automatically when the app opens');toast('Checking for updates…');wantReload=true;
+  try{await swReg.update();const w=swReg.installing||swReg.waiting;if(w){toast('Installing the new version — the app will reopen, then enter your password');w.postMessage('skipWaiting')}
+    setTimeout(()=>{if(wantReload){wantReload=false;toast(`You have the latest version (${APP_VERSION})`)}},6000)}catch{wantReload=false;toast('Could not check — are you online?')}}
 boot();
 </script>
 </body>
