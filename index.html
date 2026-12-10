@@ -28,6 +28,14 @@ button.ghost{background:transparent;color:var(--acc);border:1px solid var(--line
 .lockbox{background:var(--card);border-radius:var(--r);padding:28px;max-width:400px;width:100%;box-shadow:0 10px 30px #0002}
 .lockbox h1{margin:0 0 4px;font-size:24px}.lockbox p{color:var(--mut);margin:0 0 18px}.lockbox input{margin-bottom:12px}.lockbox button{width:100%}
 .err{color:var(--exp);min-height:20px;font-size:14px;margin-top:8px}
+.pwm{-webkit-text-security:disc}
+.pwrow{display:flex;gap:8px;align-items:flex-start}.pwrow input{flex:1}
+.lockbox .pwrow .eye,.pwrow .eye{width:auto!important;flex:0 0 auto;padding:0 14px;min-height:44px;font-size:18px}
+.callout{background:color-mix(in srgb,var(--acc) 12%,transparent);border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:12px;padding:12px 14px;margin:0 0 16px;font-size:15px}
+.callout>b:first-child{display:block;margin-bottom:4px}
+.steps{padding-left:22px;margin:8px 0 12px}.steps li{margin:6px 0}
+.lockbox .linkbtn{background:none;border:0;color:var(--acc);font-weight:500;min-height:36px;padding:6px 0;margin-top:6px;text-decoration:underline}
+
 header{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;align-items:center;gap:10px}
 header b{flex:1;font-size:18px}header button{padding:8px 12px;min-height:36px}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:5;background:var(--card);border-top:1px solid var(--line);display:flex;padding-bottom:env(safe-area-inset-bottom)}
@@ -257,7 +265,7 @@ const TRD={
 'Create a master password. It encrypts all your data on this device. It cannot be recovered — keep it safe.':'Bir ana şifre oluşturun. Bu cihazdaki tüm verilerinizi şifreler. Kurtarılamaz — güvenli bir yerde saklayın.',
 'Master password (min {0} chars)':'Ana şifre (en az {0} karakter)','Confirm password':'Şifreyi tekrar girin','Create secure vault':'Güvenli kasayı oluştur',
 '📲 Install on home screen':'📲 Ana ekrana yükle','English':'English','Türkçe':'Türkçe',
-'Setting up a second device? Create a vault with the':'İkinci bir cihaz mı kuruyorsunuz?','same password':'Aynı şifreyle',', then Settings → Import backup.':'bir kasa oluşturun, ardından Ayarlar → Eşitleme dosyasını içe aktar.',
+'Setting up a second device? Create a vault with the':'İkinci bir cihaz mı kuruyorsunuz?','same password':'Aynı şifreyle ',', then Settings → Import backup.':'bir kasa oluşturun, ardından Ayarlar → Eşitleme dosyasını içe aktar.',
 'Use at least {0} characters.':'En az {0} karakter kullanın.','Passwords do not match.':'Şifreler eşleşmiyor.','Encrypting…':'Şifreleniyor…',
 'Secure mode unavailable':'Güvenli mod kullanılamıyor',
 'Enter your master password.':'Ana şifrenizi girin.','Master password':'Ana şifre','Unlock':'Kilidi aç','Decrypting…':'Çözülüyor…','Wrong password.':'Yanlış şifre.',
@@ -339,7 +347,17 @@ const TRD={
 'File has no data rows.':'Dosyada veri satırı yok.','No Amount/Tutar column found.':'Tutar/Amount sütunu bulunamadı.','No Date/Tarih + Amount/Tutar header row found.':'Tarih + Tutar başlık satırı bulunamadı.',
 'No worksheet found in this Excel file':'Bu Excel dosyasında sayfa bulunamadı','Not a valid Excel file':'Geçerli bir Excel dosyası değil','Old .xls format — in Excel use Save As → .xlsx':'Eski .xls biçimi — Excel’de Farklı Kaydet → .xlsx kullanın',
 'No data found':'Veri bulunamadı','This permanently erases all data on this device. Type DELETE to confirm.':'Bu işlem bu cihazdaki tüm verileri kalıcı olarak siler. Onaylamak için SİL yazın.',
-'Open this file in Google Chrome using its file path (e.g.':'Bu dosyayı Google Chrome’da dosya yoluyla açın (örn.',') so encryption can run.':') böylece şifreleme çalışabilir.'
+'Open this file in Google Chrome using its file path (e.g.':'Bu dosyayı Google Chrome’da dosya yoluyla açın (örn.',') so encryption can run.':') böylece şifreleme çalışabilir.',
+'Show password':'Şifreyi göster','Forgot your password? Start over':'Şifrenizi mi unuttunuz? Baştan başlayın',
+'📲 Install the app on your home screen first, then create your password there.':'📲 Önce uygulamayı ana ekrana ekleyin, şifrenizi orada oluşturun.',
+'📲 Show me how':'📲 Nasıl yapılır, göster',
+'Type your password yourself — don’t use a password suggested by the phone. Tap 👁 to check it.':'Şifrenizi kendiniz yazın; telefonun önerdiği şifreyi kullanmayın. Kontrol etmek için 👁 düğmesine dokunun.',
+'Tap 👁 to see what you typed.':'Ne yazdığınızı görmek için 👁 düğmesine dokunun.',
+'Could not create the vault.':'Kasa oluşturulamadı.',
+'Starting over erases all data on this device. Type DELETE to confirm.':'Baştan başlamak bu cihazdaki tüm verileri siler. Onaylamak için SİL yazın.',
+'⚠️ The app could not open':'⚠️ Uygulama açılamadı',
+'Your password is correct, but the app hit an error on this phone. Please send a screenshot of this screen.':'Şifreniz doğru, ancak uygulama bu telefonda bir hatayla karşılaştı. Lütfen bu ekranın görüntüsünü gönderin.',
+'Try again':'Tekrar dene'
 };
 </script>
 <script>
@@ -352,7 +370,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const uid=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
 const r2=n=>Math.round(n*100)/100;
-const APP_VERSION=11;
+const APP_VERSION=12;
 
 /* ---------- language (English / Türkçe) ---------- */
 const LK='securebudget.lang';
@@ -402,6 +420,23 @@ function money(n){const c=S.data?.settings.currency||'TRY';try{return new Intl.N
 function toast(m){document.querySelectorAll('.toast').forEach(x=>x.remove());const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2800)}
 
 /* ---------- lock / unlock ---------- */
+
+/* ---------- password fields: no phone autofill / strong-password suggestions, with a show button ---------- */
+const MASK=!!(window.CSS&&CSS.supports&&CSS.supports('-webkit-text-security','disc'));
+function pwInput(id,ph){return`<div class="pwrow"><input ${MASK?'type="text" class="pwm"':'type="password"'} id="${id}" name="sb-${id}-${Math.random().toString(36).slice(2,8)}" placeholder="${ph}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-lpignore="true" data-1p-ignore="true" data-form-type="other"><button type="button" class="ghost eye" data-eye="${id}" aria-label="Show password">👁</button></div>`}
+function bindEyes(root){(root||document).querySelectorAll('[data-eye]').forEach(b=>b.onclick=()=>{const i=document.getElementById(b.dataset.eye);if(!i)return;
+  let shown;if(MASK){i.classList.toggle('pwm');shown=!i.classList.contains('pwm')}else{i.type=i.type==='password'?'text':'password';shown=i.type==='text'}b.textContent=shown?'🙈':'👁';i.focus()})}
+const UA=navigator.userAgent||'';
+const isAndroid=()=>/Android/i.test(UA);
+const isMobile=()=>isIOS()||isAndroid();
+const iosVer=()=>{const m=UA.match(/OS (\d+)[_.](\d+)/);return m?(+m[1])+(+m[2])/100:0};
+const iosVerTxt=()=>{const m=UA.match(/OS (\d+)[_.](\d+)/);return m?m[1]+'.'+m[2]:''};
+const inApp=()=>/FBAN|FBAV|Instagram|WhatsApp|Line\/|Telegram|; wv\)/i.test(UA);
+const L=(en,trk)=>LANG==='tr'?trk:en;
+async function wipeAll(){localStorage.removeItem(VK);localStorage.removeItem(FK);const go=()=>location.reload();
+  try{const r=indexedDB.deleteDatabase('securebudget');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,2000)}catch{go()}}
+function showFatal(e){try{$('#app').classList.add('hide')}catch{}const msg=String(e&&(e.stack||e.message)||e).slice(0,400);
+  $('#lock').classList.remove('hide');$('#lock').innerHTML=`<div class="lockbox"><h1>⚠️ The app could not open</h1><p>Your password is correct, but the app hit an error on this phone. Please send a screenshot of this screen.</p><pre data-nt style="white-space:pre-wrap;font-size:12px;color:var(--mut)">${esc(msg)}\nv${APP_VERSION} · ${esc(UA)}</pre><button id="rt">Try again</button></div>`;$('#rt').onclick=()=>location.reload()}
 function boot(){
   if(!window.isSecureContext||!window.crypto||!crypto.subtle){
     $('#lock').innerHTML=`<div class="lockbox"><h1>Secure mode unavailable</h1><p>Open this file in Google Chrome using its file path (e.g. <b>file:///sdcard/Download/SecureBudget.html</b>) so encryption can run.</p></div>`;return}
@@ -409,30 +444,39 @@ function boot(){
   localStorage.getItem(VK)?showUnlock():showSetup()}
 function showSetup(){
   $('#lock').innerHTML=`<div class="lockbox"><h1>🔒 SecureBudget</h1><p>Create a master password. It encrypts all your data on this device. It cannot be recovered — keep it safe.</p>
-  <input type="password" id="p1" placeholder="Master password (min 8 chars)" autocomplete="new-password">
-  <input type="password" id="p2" placeholder="Confirm password" autocomplete="new-password">
+  ${isMobile()&&!standalone()&&location.protocol.startsWith('http')?`<div class="callout"><b>📲 Install the app on your home screen first, then create your password there.</b><button class="ghost" id="lInst2" style="margin-top:8px">📲 Show me how</button></div>`:''}
+  ${pwInput('p1','Master password (min 8 chars)')}
+  ${pwInput('p2','Confirm password')}
+  <p class="hint" style="margin:0 0 12px">Type your password yourself — don’t use a password suggested by the phone. Tap 👁 to check it.</p>
   <button id="go">Create secure vault</button><div class="err" id="er"></div><button class="ghost hide" id="lInst" style="margin-top:10px">📲 Install on home screen</button>
   ${langSwitch()}<p class="hint" style="margin-top:14px">Setting up a second device? Create a vault with the <b>same password</b>, then Settings → Import backup.</p></div>`;
-  bindInst();bindLang($('#lock'));
+  bindInst();bindLang($('#lock'));bindEyes($('#lock'));if($('#lInst2')){$('#lInst2').onclick=install;$('#lInst')?.classList.add('hide')}
   $('#go').onclick=async()=>{const a=$('#p1').value,b=$('#p2').value;
     if(a.length<8)return $('#er').textContent='Use at least 8 characters.';if(a!==b)return $('#er').textContent='Passwords do not match.';
     $('#go').disabled=true;$('#go').textContent='Encrypting…';
-    const salt=crypto.getRandomValues(new Uint8Array(16));S={key:await deriveKey(a,salt,ITER),salt,iter:ITER,data:newData()};
-    await save();enterApp()}}
+    try{const salt=crypto.getRandomValues(new Uint8Array(16));S={key:await deriveKey(a,salt,ITER),salt,iter:ITER,data:newData()};await save()}
+    catch(e){$('#er').textContent=tr('Could not create the vault.')+' '+(e&&e.message||e);$('#go').disabled=false;$('#go').textContent='Create secure vault';return}
+    try{enterApp()}catch(e){showFatal(e)}}}
 function showUnlock(){
   $('#lock').classList.remove('hide');
   $('#lock').innerHTML=`<div class="lockbox"><h1>🔒 SecureBudget</h1><p>Enter your master password.</p>
-  <input type="password" id="pw" placeholder="Master password" autocomplete="current-password"><button id="go">Unlock</button><div class="err" id="er"></div><button class="ghost hide" id="lInst" style="margin-top:10px">📲 Install on home screen</button>${langSwitch()}</div>`;
-  bindInst();bindLang($('#lock'));const pw=$('#pw');pw.focus();pw.onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
+  ${pwInput('pw','Master password')}<button id="go">Unlock</button><div class="err" id="er"></div><button class="ghost hide" id="lInst" style="margin-top:10px">📲 Install on home screen</button><button class="linkbtn" id="forgot">Forgot your password? Start over</button>${langSwitch()}</div>`;
+  bindInst();bindLang($('#lock'));bindEyes($('#lock'));const pw=$('#pw');pw.focus();
+  $('#forgot').onclick=()=>{const v=(prompt(tr('Starting over erases all data on this device. Type DELETE to confirm.'))||'').trim().toLocaleUpperCase('tr').replace('İ','I');if(['DELETE','SIL'].includes(v))wipeAll()};pw.onkeydown=e=>{if(e.key==='Enter')$('#go').click()};
   $('#go').onclick=async()=>{
     const f=JSON.parse(localStorage.getItem(FK)||'{"n":0,"t":0}');
     const wait=f.n>=3?Math.min(2**(f.n-3),300)*1000:0, left=f.t+wait-Date.now();
     if(left>0)return $('#er').textContent=`Too many attempts. Wait ${Math.ceil(left/1000)}s.`;
     $('#go').disabled=true;$('#go').textContent='Decrypting…';
-    const env=JSON.parse(localStorage.getItem(VK));const salt=unb64(env.salt);
-    try{const key=await deriveKey(pw.value,salt,env.iter);const data=await unseal(key,env);
-      S={key,salt,iter:env.iter,data};localStorage.removeItem(FK);enterApp()}
-    catch{localStorage.setItem(FK,JSON.stringify({n:f.n+1,t:Date.now()}));$('#er').textContent='Wrong password.';$('#go').disabled=false;$('#go').textContent='Unlock';pw.value=''}}}
+    let env,salt;try{env=JSON.parse(localStorage.getItem(VK));salt=unb64(env.salt)}catch(e){return showFatal(e)}
+    // the exact text first, then common phone slips: extra spaces, automatic capital first letter
+    const v=pw.value,up=s=>s.charAt(0).toLocaleUpperCase('tr')+s.slice(1),lo=s=>s.charAt(0).toLocaleLowerCase('tr')+s.slice(1);
+    const cands=[...new Set([v,v.trim(),lo(v.trim()),up(v.trim()),v.normalize('NFC')])].filter(Boolean);
+    let key=null,data=null;
+    for(const c of cands){try{const k=await deriveKey(c,salt,env.iter);data=await unseal(k,env);key=k;break}catch{}}
+    if(!key){localStorage.setItem(FK,JSON.stringify({n:f.n+1,t:Date.now()}));$('#er').textContent=tr('Wrong password.')+' '+tr('Tap 👁 to see what you typed.');$('#go').disabled=false;$('#go').textContent='Unlock';pw.value='';return}
+    S={key,salt,iter:env.iter,data};localStorage.removeItem(FK);
+    try{enterApp()}catch(e){showFatal(e)}}}
 function lock(){S={key:null,salt:null,iter:ITER,data:null};$('#content').innerHTML='';$('#filters').innerHTML='';closeModal();
   $('#app').classList.add('hide');showUnlock()}
 function enterApp(){ensureData();$('#lock').classList.add('hide');$('#lock').innerHTML='';$('#app').classList.remove('hide');render();resetTimer();askMaturities()}
@@ -1428,8 +1472,8 @@ function renderSettings(){const st=S.data.settings,dt=t=>t?new Date(t).toLocaleS
   $('#aE').onclick=add('#nE','expense');$('#aI').onclick=add('#nI','income');
   $('#xLock').onclick=lock;$('#xUpd').onclick=checkUpdate;
   $('#xWipe').onclick=async()=>{const v=(prompt(tr('This permanently erases all data on this device. Type DELETE to confirm.'))||'').trim().toLocaleUpperCase('tr').replace('İ','I');if(!['DELETE','SIL'].includes(v))return;localStorage.removeItem(VK);localStorage.removeItem(FK);const go=()=>location.reload();try{(await idb()).close();const r=indexedDB.deleteDatabase('securebudget');r.onsuccess=r.onerror=r.onblocked=go;setTimeout(go,2000)}catch{go()}};
-  $('#xPw').onclick=()=>{const o=modal(`<h3>Change master password</h3><label>Current password</label><input type="password" id="c0"><label>New password (min 8)</label><input type="password" id="c1"><label>Confirm new password</label><input type="password" id="c2"><div class="err" id="cE"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cX">Cancel</button><button id="cS">Change</button></div>`);
-    $('#cX').onclick=closeModal;$('#cS').onclick=async()=>{const[a,b,c]=['#c0','#c1','#c2'].map(s=>$(s).value);
+  $('#xPw').onclick=()=>{const o=modal(`<h3>Change master password</h3><label>Current password</label>${pwInput('c0','')}<label>New password (min 8)</label>${pwInput('c1','')}<label>Confirm new password</label>${pwInput('c2','')}<div class="err" id="cE"></div><div class="row" style="margin-top:12px"><button class="ghost" id="cX">Cancel</button><button id="cS">Change</button></div>`);
+    bindEyes(o);$('#cX').onclick=closeModal;$('#cS').onclick=async()=>{const[a,b,c]=['#c0','#c1','#c2'].map(s=>$(s).value);
       if(b.length<8)return $('#cE').textContent='Use at least 8 characters.';if(b!==c)return $('#cE').textContent='New passwords do not match.';
       try{await unseal(await deriveKey(a,S.salt,S.iter),JSON.parse(localStorage.getItem(VK)))}catch{return $('#cE').textContent='Current password is wrong.'}
       $('#cS').disabled=true;$('#cS').textContent='Re-encrypting…';const plain={};for(const id of await pKeys()){try{plain[id]=await loadPhoto(id)}catch{}}
@@ -1447,11 +1491,50 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();instEvt=e;$('#instBtn').classList.remove('hide');$('#lInst')?.classList.remove('hide')});
 addEventListener('appinstalled',()=>{instEvt=null;$('#instBtn').classList.add('hide');toast('Installed — open it from your home screen')});
 const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-async function install(){if(isIOS()){modal(`<h3>📲 Add to Home Screen (iPhone / iPad)</h3><p>1. Open this page in Safari.</p><p>2. Tap the Share button (square with an arrow ↑).</p><p>3. Scroll down, tap Add to Home Screen, then Add.</p><p class="hint">Create your vault inside the installed app — Safari and the home-screen app keep separate storage.</p><button id="okI" style="width:100%">OK</button>`);$('#okI').onclick=closeModal;return}
-  if(instEvt){instEvt.prompt();await instEvt.userChoice;instEvt=null;$('#instBtn').classList.add('hide')}
-  else modal(`<h3>📲 Add to home screen</h3><p>In Chrome: tap the ⋮ menu (top-right) → Add to Home screen / Install app → Install.</p><p class="hint">Samsung Internet: ☰ menu → Add page to → Home screen.</p><button id="okI" style="width:100%">OK</button>`),$('#okI').onclick=closeModal}
+function copyLink(btn){const u=location.href.split('#')[0];const done=()=>{btn.textContent=L('✅ Copied','✅ Kopyalandı')};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(u).then(done,()=>prompt('',u));else prompt('',u)}
+async function install(){
+  if(!isIOS()&&instEvt){instEvt.prompt();await instEvt.userChoice;instEvt=null;$('#instBtn').classList.add('hide');return}
+  const ios=isIOS(),ver=iosVer(),safari=ios&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//.test(UA)&&!inApp(),chromeIOS=ios&&/CriOS/.test(UA),gapp=/GSA\//.test(UA),samsung=/SamsungBrowser/.test(UA);
+  let title,steps,note='';
+  if(inApp()||gapp){
+    title=L('📲 First open this page in your browser','📲 Önce sayfayı tarayıcıda açın');
+    steps=ios?[L('This page opened inside another app (e.g. WhatsApp or Google). It cannot be installed from here.','Bu sayfa başka bir uygulamanın (örn. WhatsApp ya da Google) içinde açıldı. Buradan yüklenemez.'),
+        L('Tap the compass / Safari icon or the ⋯ menu and choose <b>Open in Safari</b>.','Pusula / Safari simgesine ya da ⋯ menüsüne dokunup <b>Safari’de Aç</b>’ı seçin.'),
+        L('Or copy the link below, open <b>Safari</b> and paste it into the address bar.','Ya da aşağıdan bağlantıyı kopyalayın, <b>Safari</b>’yi açıp adres çubuğuna yapıştırın.')]
+      :[L('This page opened inside another app (e.g. WhatsApp). It cannot be installed from here.','Bu sayfa başka bir uygulamanın (örn. WhatsApp) içinde açıldı. Buradan yüklenemez.'),
+        L('Tap the <b>⋮</b> menu (top-right) and choose <b>Open in Chrome</b>.','Sağ üstteki <b>⋮</b> menüsüne dokunup <b>Chrome’da aç</b>’ı seçin.'),
+        L('Or copy the link below and paste it into <b>Chrome</b>.','Ya da aşağıdan bağlantıyı kopyalayıp <b>Chrome</b>’a yapıştırın.')]}
+  else if(ios&&!safari&&ver&&ver<16.04){
+    title=L('📲 Use Safari on this iPhone','📲 Bu iPhone’da Safari’yi kullanın');
+    steps=[L(`Your iPhone runs iOS ${iosVerTxt()}; Chrome can add apps to the home screen only on iOS 16.4 or newer.`,`iPhone’unuz iOS ${iosVerTxt()} sürümünde; Chrome ana ekrana yalnızca iOS 16.4 ve üzerinde ekleyebiliyor.`),
+      L('Either update the iPhone (Settings → General → Software Update)…','Ya iPhone’u güncelleyin (Ayarlar → Genel → Yazılım Güncelleme)…'),
+      L('…or copy the link below, open <b>Safari</b>, paste it and follow the Safari steps.','…ya da aşağıdan bağlantıyı kopyalayıp <b>Safari</b>’de açın ve Safari adımlarını izleyin.')]}
+  else if(ios&&safari){
+    title=L('📲 Add to Home Screen (Safari)','📲 Ana Ekrana Ekle (Safari)');
+    steps=[L('Tap the <b>Share</b> button (□↑). If you don’t see it, tap <b>⋯</b> next to the address bar, then <b>Share</b>.','<b>Paylaş</b> düğmesine (□↑) dokunun. Göremiyorsanız adres çubuğunun yanındaki <b>⋯</b> düğmesine, sonra <b>Paylaş</b>’a dokunun.'),
+      L('Scroll down and tap <b>Add to Home Screen</b> (it may be under <b>More</b>).','Aşağı kaydırıp <b>Ana Ekrana Ekle</b>’ye dokunun (<b>Daha Fazla</b> altında olabilir).'),
+      L('Leave <b>Open as Web App</b> switched on and tap <b>Add</b>.','<b>Web Uygulaması Olarak Aç</b> açık kalsın, <b>Ekle</b>’ye dokunun.')]}
+  else if(ios){
+    title=L('📲 Add to Home Screen (Chrome)','📲 Ana Ekrana Ekle (Chrome)');
+    steps=[L('Tap the <b>Share</b> button (□↑) at the right of the address bar. If the bar is small, scroll the page up a little first.','Adres çubuğunun sağındaki <b>Paylaş</b> düğmesine (□↑) dokunun. Çubuk küçülmüşse önce sayfayı biraz yukarı kaydırın.'),
+      L('Scroll down and tap <b>Add to Home Screen</b>.','Aşağı kaydırıp <b>Ana Ekrana Ekle</b>’ye dokunun.'),
+      L('Tap <b>Add</b>.','<b>Ekle</b>’ye dokunun.')];
+    note=L('Not in the list? Update the iPhone and Chrome, or use Safari.','Listede yoksa iPhone’u ve Chrome’u güncelleyin ya da Safari’yi kullanın.')}
+  else if(samsung){
+    title=L('📲 Add to home screen (Samsung Internet)','📲 Ana ekrana ekle (Samsung Internet)');
+    steps=[L('Tap the <b>☰</b> menu at the bottom.','Alttaki <b>☰</b> menüsüne dokunun.'),L('Tap <b>Add page to</b> → <b>Home screen</b>.','<b>Sayfayı ekle</b> → <b>Ana ekran</b>’a dokunun.'),L('Tap <b>Add</b>.','<b>Ekle</b>’ye dokunun.')]}
+  else{
+    title=L('📲 Add to home screen (Chrome)','📲 Ana ekrana ekle (Chrome)');
+    steps=[L('Tap the <b>⋮</b> menu (top-right).','Sağ üstteki <b>⋮</b> menüsüne dokunun.'),
+      L('Tap <b>Add to Home screen</b> or <b>Install app</b>.','<b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>’ye dokunun.'),
+      L('Tap <b>Install</b> / <b>Add</b>.','<b>Yükle</b> / <b>Ekle</b>’ye dokunun.')]}
+  const o=modal(`<div data-nt><h3>${title}</h3><ol class="steps">${steps.map(x=>`<li>${x}</li>`).join('')}</ol>${note?`<p class="hint">${note}</p>`:''}
+    <div class="callout"><b>${L('After installing','Yükledikten sonra')}</b>${L('Open the app from the new <b>Budget</b> icon on your home screen and create your password there. Type it yourself — don’t accept a password the phone suggests.','Ana ekrandaki yeni <b>Budget</b> simgesinden açın ve şifrenizi orada oluşturun. Şifreyi kendiniz yazın; telefonun önerdiği şifreyi kabul etmeyin.')}</div>
+    <button class="ghost" id="cpL" style="width:100%;margin-bottom:8px">🔗 ${L('Copy the app link','Uygulama bağlantısını kopyala')}</button><button id="okI" style="width:100%">${L('OK','Tamam')}</button></div>`);
+  $('#cpL').onclick=()=>copyLink($('#cpL'));$('#okI').onclick=closeModal}
 $('#instBtn').onclick=install;
-if(isIOS()&&!standalone()&&location.protocol.startsWith('http'))$('#instBtn').classList.remove('hide');
+if(isMobile()&&!standalone()&&location.protocol.startsWith('http'))$('#instBtn').classList.remove('hide');
 document.documentElement.lang=LANG;trTree(document.body);watchLang();
 let swReg=null,wantReload=false,updateReady=false;
 if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
